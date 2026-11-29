@@ -19,6 +19,24 @@ final class AH_Tienda {
 		add_filter( 'woocommerce_package_rates', array( __CLASS__, 'ocultar_estandar_si_gratis' ), 20 );
 		add_action( 'woocommerce_before_cart_table', array( __CLASS__, 'aviso_envio_gratis' ) );
 		add_action( 'woocommerce_review_order_before_payment', array( __CLASS__, 'aviso_pago_demo' ) );
+		add_filter( 'supercacherewriteconditions', array( __CLASS__, 'cache_sin_carrito' ) );
+	}
+
+	/**
+	 * WP Super Cache en modo mod_rewrite: Apache entrega la página guardada sin pasar por PHP.
+	 * Sus reglas solo excluyen a usuarios con sesión; aquí se excluye también a quien tiene
+	 * productos en el carrito, para que nunca vea un contador del carrito en cero ni datos ajenos.
+	 *
+	 * @param string[] $condiciones Condiciones RewriteCond generadas por el plugin.
+	 * @return string[]
+	 */
+	public static function cache_sin_carrito( $condiciones ) {
+		foreach ( $condiciones as $i => $condicion ) {
+			if ( false !== strpos( $condicion, '%{HTTP:Cookie}' ) && false === strpos( $condicion, 'woocommerce_items_in_cart' ) ) {
+				$condiciones[ $i ] = str_replace( '|wp-postpass_', '|woocommerce_items_in_cart|wp_woocommerce_session_|woocommerce_cart_hash|wp-postpass_', $condicion );
+			}
+		}
+		return $condiciones;
 	}
 
 	/**

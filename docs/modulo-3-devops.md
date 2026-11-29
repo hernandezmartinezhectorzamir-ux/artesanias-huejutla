@@ -140,10 +140,12 @@ Sin muestras, el panel muestra "—" en lugar de cifras inventadas (verificado c
 
 | Nivel | Estado en local | Producción |
 |---|---|---|
-| Caché de página | **Activa**: WP Super Cache en modo PHP, con expiración de 1 h | Igual, o caché del servidor (LiteSpeed/Nginx) |
-| Exclusiones | `/carrito/`, `/finalizar-compra/`, `/mi-cuenta/`, `/mis-compras/`, `/rastrear-pedido/`, `/mesa-de-ayuda/`, `/favoritos/`, `/contacto/`, `/wp-json/`, sitemaps y robots, además de las cookies `wordpress_logged_in`, `woocommerce_items_in_cart`, `wp_woocommerce_session` y `comment_author` | Igual |
-| Caché de navegador y compresión | No activas (`mod_expires`/`mod_deflate` apagados en XAMPP; no se tocaron porque afectan a todos los proyectos) | Activar |
-| Caché de código PHP (OPcache) | No activa en XAMPP | Activar |
+| Caché de página | **Activa (29/11/2026)**: WP Super Cache en modo *mod_rewrite* con gzip: Apache entrega el `.html.gz` guardado **sin ejecutar PHP ni consultar MySQL**. Expiración de 1 h | Igual: *WP Super Cache → Avanzado → Expert → Update Mod_Rewrite Rules* (o `wp ah rendimiento`) |
+| Exclusiones | `/carrito/`, `/finalizar-compra/`, `/mi-cuenta/`, `/mis-compras/`, `/rastrear-pedido/`, `/mesa-de-ayuda/`, `/favoritos/`, `/contacto/`, `/wp-json/`, sitemaps y robots, además de las cookies `wordpress_logged_in`, `woocommerce_items_in_cart`, `wp_woocommerce_session` y `comment_author`. El plugin agrega las cookies de WooCommerce a las reglas de Apache (filtro `supercacherewriteconditions` en `AH_Tienda`), porque WP Super Cache solo excluye la sesión | Igual |
+| Caché de navegador y compresión | **Activas**: `AH_Rendimiento` escribe en `.htaccess` (bloque *AH Rendimiento*, dentro de `<IfModule>`) gzip y `Cache-Control`: CSS/JS 1 año (versionados por fecha), imágenes y video 30 días, HTML nunca | Se escriben solas al entrar un administrador al panel |
+| Caché de código PHP (OPcache) | **Activa** en XAMPP (192 MB, JIT desactivado). En Windows requiere `ThreadStackSize 8388608` en `httpd-mpm.conf`: con la pila de 1 MB por defecto, el hilo de Apache se cae (0xC00000FD) | Depende del hosting |
+| Base de datos | `innodb_buffer_pool_size` de 16 MB a 256 MB; `innodb_use_native_aio = 0` (evita cuelgues de MariaDB en Windows) | Depende del hosting |
+| Frente | Sin script ni estilo de emojis del núcleo y sin *heartbeat* fuera del panel | Igual |
 | Caché de objetos | No | Redis, si el plan lo permite |
 | Recursos estáticos | Versionados por fecha de modificación (`ah_tema_version_archivo`), imágenes WebP con carga diferida | Igual, más CDN opcional |
 
@@ -156,7 +158,22 @@ Sin muestras, el panel muestra "—" en lugar de cifras inventadas (verificado c
 | `/producto/canasta-de-palma-tejida/` | 1 710 ms | 27 ms |
 | `/blog/` | 1 625 ms | 25 ms |
 
-Con cookie de carrito o de sesión, y en `/carrito/`, la respuesta sigue siendo dinámica (1.5–1.9 s). Así se verifica que nadie recibe la página personalizada de otro usuario. El tablero de *Gestión TI* comprueba que la caché esté activa. El análisis completo está en [mejora-continua/reporte-2026-11.md](mejora-continua/reporte-2026-11.md).
+Con cookie de carrito o de sesión, y en `/carrito/`, la respuesta sigue siendo dinámica (1.5–1.9 s). Así se verifica que nadie recibe la página personalizada de otro usuario.
+
+**Prueba de carga (ApacheBench, 29/11/2026, mismo equipo, antes → después de mod_rewrite, OPcache y buffer de 256 MB):**
+
+| Página | Usuarios simultáneos | Peticiones por segundo | Tiempo por petición | Fallos |
+|---|---|---|---|---|
+| `/` (caché) | 20 | 64.5 → **3 260** | 310 ms → **6 ms** | 0 |
+| `/tienda/` (caché) | 20 | 71.7 → **2 600** | 279 ms → **8 ms** | 0 |
+| `/producto/…` (caché) | 20 | 71.2 → **2 438** | 281 ms → **8 ms** | 0 |
+| `/tienda/?orderby=price` (dinámica) | 10 | 3.5 → **14.8** | 2 861 ms → **675 ms** | 0 |
+| `/carrito/` (dinámica) | 10 | 3.6 → **14.8** | 2 791 ms → **674 ms** | 0 |
+| `?wc-ajax=get_refreshed_fragments` | 10 | 5.1 → **32.0** | 1 967 ms → **312 ms** | 0 |
+| `/tienda/` (caché) | 100 | — → **2 359** | — → **42 ms** | 0 |
+| `/carrito/` (dinámica) | 30 | — → **17.4** | — → **1 728 ms** | 0 |
+
+Una sola petición dinámica bajó de 1.6–1.9 s a 0.22–0.25 s. En el hosting gratuito el límite real lo pone el plan (procesos simultáneos y CPU): por eso lo decisivo es que la mayoría de las visitas se sirvan desde la caché sin PHP. El tablero de *Gestión TI* comprueba que la caché esté activa. El análisis completo está en [mejora-continua/reporte-2026-11.md](mejora-continua/reporte-2026-11.md).
 
 ## 6. Respaldos
 

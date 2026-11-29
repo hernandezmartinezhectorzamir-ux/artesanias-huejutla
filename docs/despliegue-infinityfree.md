@@ -53,6 +53,13 @@ Supabase ofrece **PostgreSQL**. WordPress y WooCommerce solo funcionan con **MyS
 3. Edita `htdocs/wp-config.php` siguiendo `config/wp-config-infinityfree.example.php`: datos de la base, `$table_prefix = 'wp_'`, `WP_HOME`/`WP_SITEURL` con `https://` y las constantes de seguridad.
 4. Entra a `https://<tu-subdominio>/wp-admin` con tu usuario local, ve a *Ajustes → Enlaces permanentes* y pulsa **Guardar** (regenera las URLs).
 
+
+### 5b. Rendimiento (para muchas visitas a la vez)
+
+1. Entra una vez a `wp-admin`: el plugin escribe solo en `.htaccess` la compresión y la caché del navegador (bloque *AH Rendimiento*).
+2. *Ajustes → WP Super Cache → Avanzado*: elige **Expert** (mod_rewrite), marca **Comprimir páginas**, guarda y pulsa **Update Mod_Rewrite Rules**. Apache entregará las páginas guardadas sin ejecutar PHP; el plugin ya excluye a quien tiene sesión o productos en el carrito.
+3. Comprueba con una ventana de incógnito que la portada carga y que, al agregar un producto, el contador del carrito cambia.
+
 ### 6. Despliegue automático desde GitHub
 
 En el repositorio: **Settings → Secrets and variables → Actions**.
