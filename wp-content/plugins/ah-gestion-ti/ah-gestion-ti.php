@@ -42,6 +42,7 @@ require_once AH_GTI_DIR . 'includes/class-ah-boletin.php';
 require_once AH_GTI_DIR . 'includes/class-ah-correo.php';
 require_once AH_GTI_DIR . 'includes/class-ah-verificacion.php';
 require_once AH_GTI_DIR . 'includes/class-ah-rendimiento.php';
+require_once AH_GTI_DIR . 'includes/class-ah-cuentas-prueba.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once AH_GTI_DIR . 'includes/class-ah-cli.php';
@@ -72,6 +73,7 @@ add_action(
 		AH_Correo::iniciar();
 		AH_Verificacion::iniciar();
 		AH_Rendimiento::iniciar();
+		AH_Cuentas_Prueba::iniciar();
 	}
 );
 

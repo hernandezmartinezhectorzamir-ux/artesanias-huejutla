@@ -319,4 +319,70 @@ final class AH_Calculos {
 	public static function verificacion_vigente( $vence, $ahora ) {
 		return (int) $vence > 0 && (int) $ahora <= (int) $vence;
 	}
+
+	/**
+	 * Descripción corta del dispositivo a partir del agente de usuario ("Android · Chrome").
+	 * Solo es informativa para el administrador: no se usa para decidir el acceso.
+	 *
+	 * @param string $agente User-Agent.
+	 * @return string
+	 */
+	public static function dispositivo_desde_agente( $agente ) {
+		$agente   = (string) $agente;
+		$sistemas = array(
+			'iPad'      => 'iPad',
+			'iPhone'    => 'iPhone',
+			'Android'   => 'Android',
+			'Windows'   => 'Windows',
+			'Macintosh' => 'Mac',
+			'CrOS'      => 'Chromebook',
+			'Linux'     => 'Linux',
+		);
+		$sistema  = 'Otro';
+		foreach ( $sistemas as $marca => $nombre ) {
+			if ( false !== stripos( $agente, $marca ) ) {
+				$sistema = $nombre;
+				break;
+			}
+		}
+		if ( 'Android' === $sistema && false === stripos( $agente, 'Mobile' ) ) {
+			$sistema = 'Tableta Android';
+		}
+		// El orden importa: Edge, Opera y Samsung también dicen "Chrome"; Chrome también dice "Safari".
+		$navegadores = array(
+			'Edg/'           => 'Edge',
+			'OPR/'           => 'Opera',
+			'SamsungBrowser' => 'Samsung Internet',
+			'Firefox/'       => 'Firefox',
+			'FxiOS'          => 'Firefox',
+			'CriOS'          => 'Chrome',
+			'Chrome/'        => 'Chrome',
+			'Safari/'        => 'Safari',
+		);
+		$navegador   = 'Navegador';
+		foreach ( $navegadores as $marca => $nombre ) {
+			if ( false !== stripos( $agente, $marca ) ) {
+				$navegador = $nombre;
+				break;
+			}
+		}
+		return $sistema . ' · ' . $navegador;
+	}
+
+	/**
+	 * Contraseña fácil de dictar o copiar: sin caracteres que se confunden (0/O, 1/l/I).
+	 *
+	 * @param int $largo Longitud.
+	 * @return string
+	 */
+	public static function contrasena_legible( $largo = 10 ) {
+		$letras = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+		$max    = strlen( $letras ) - 1;
+		$salida = '';
+		$total  = max( 8, (int) $largo );
+		for ( $i = 0; $i < $total; $i++ ) {
+			$salida .= $letras[ random_int( 0, $max ) ];
+		}
+		return $salida;
+	}
 }

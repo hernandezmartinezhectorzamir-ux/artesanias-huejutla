@@ -66,6 +66,8 @@
 }
 .ah-insignia { position: absolute; top: 12px; left: 12px; z-index: 2; padding: .35rem .7rem; border-radius: 999px; font-size: .74rem; font-weight: 800; }
 .ah-insignia--agotado { background: var(--gris); color: var(--blanco); }
+/* Agotado y en oferta a la vez: la insignia de agotado va debajo del porcentaje, no encima. */
+.woocommerce ul.products li.product.sale .ah-insignia--agotado { top: 46px; }
 .woocommerce ul.products li.product.outofstock img { filter: grayscale(.4); }
 
 .ah-fav { position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .94); color: var(--marron); display: grid; place-items: center; box-shadow: var(--sombra-s); cursor: pointer; transition: transform var(--transicion), color var(--transicion); }
@@ -133,11 +135,32 @@
 .woocommerce div.product .woocommerce-tabs ul.tabs li a { display: block; padding: .9rem 1.2rem; font-weight: 700; color: var(--gris-suave); border-bottom: 3px solid transparent; white-space: nowrap; }
 .woocommerce div.product .woocommerce-tabs ul.tabs li.active a { color: var(--terracota); border-bottom-color: var(--terracota); }
 .woocommerce div.product .woocommerce-tabs .panel { max-width: 820px; }
+.woocommerce div.product .woocommerce-tabs .panel.woocommerce-Tabs-panel--additional_information { max-width: none; }
 .woocommerce div.product .woocommerce-tabs .panel h2:first-child { font-size: 1.5rem; }
 .woocommerce table.shop_attributes { border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; border-collapse: separate; background: var(--blanco); }
 .woocommerce table.shop_attributes th, .woocommerce table.shop_attributes td { padding: .9rem 1.1rem; border-bottom: 1px solid var(--borde); font-style: normal; }
 .woocommerce table.shop_attributes th { width: 220px; color: var(--marron); background: var(--crema); }
 .woocommerce table.shop_attributes td p { margin: 0; }
+/* Datos de la pieza como tarjetas (plantilla single-product/product-attributes.php). */
+.woocommerce .ah-datos-pieza {
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+	margin: 1.2rem 0 0; padding: 0; border: 0; background: none;
+}
+.ah-datos-pieza__item {
+	display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .9rem; row-gap: .2rem; align-items: center; align-content: center;
+	padding: 1.1rem 1.2rem; border-radius: var(--radio-l); background: var(--blanco);
+	box-shadow: 0 1px 2px rgba(63, 43, 33, .05), 0 10px 26px -18px rgba(63, 43, 33, .35);
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+.ah-datos-pieza__item:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(63, 43, 33, .05), 0 16px 32px -18px rgba(63, 43, 33, .45); }
+.ah-datos-pieza__icono {
+	grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px;
+	border-radius: 50%; background: var(--terracota-claro); color: var(--terracota);
+}
+.woocommerce .ah-datos-pieza__etiqueta { margin: 0; padding: 0; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--terracota-oscuro); }
+.woocommerce .ah-datos-pieza__valor { margin: 0; padding: 0; font-size: 1rem; line-height: 1.45; color: var(--marron); }
+.woocommerce .ah-datos-pieza__valor p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ah-datos-pieza__item { transition: none; } .ah-datos-pieza__item:hover { transform: none; } }
 .woocommerce .related.products, .woocommerce .up-sells { margin-top: 3.5rem; }
 .woocommerce .related.products > h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .woocommerce #reviews #comments ol.commentlist li .comment-text { border-radius: var(--radio); border-color: var(--borde); background: var(--blanco); }
@@ -354,6 +377,7 @@
 	.woocommerce ul.products li.product .button { margin: .8rem .8rem 0; align-self: stretch; font-size: .85rem; padding-inline: .6rem; }
 	.ah-fav { width: 36px; height: 36px; top: 8px; right: 8px; }
 	.woocommerce span.onsale, .ah-insignia { top: 8px; left: 8px; font-size: .66rem; }
+	.woocommerce ul.products li.product.sale .ah-insignia--agotado { top: 36px; }
 }
 @media (max-width: 380px) {
 	.woocommerce ul.products, .woocommerce ul.products.columns-4 { grid-template-columns: 1fr; }

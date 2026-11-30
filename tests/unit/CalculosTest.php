@@ -121,4 +121,20 @@ final class CalculosTest extends TestCase {
 		$this->assertFalse( AH_Calculos::verificacion_vigente( $ahora - 1, $ahora ) );
 		$this->assertFalse( AH_Calculos::verificacion_vigente( 0, $ahora ) );
 	}
+
+	public function test_dispositivo_desde_agente() {
+		$this->assertSame( 'iPhone · Safari', AH_Calculos::dispositivo_desde_agente( 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' ) );
+		$this->assertSame( 'Android · Chrome', AH_Calculos::dispositivo_desde_agente( 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36' ) );
+		$this->assertSame( 'Tableta Android · Samsung Internet', AH_Calculos::dispositivo_desde_agente( 'Mozilla/5.0 (Linux; Android 13; SM-X200) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Safari/537.36' ) );
+		$this->assertSame( 'iPad · Chrome', AH_Calculos::dispositivo_desde_agente( 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/130.0 Mobile/15E148 Safari/604.1' ) );
+		$this->assertSame( 'Windows · Edge', AH_Calculos::dispositivo_desde_agente( 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 Edg/130.0' ) );
+		$this->assertSame( 'Otro · Navegador', AH_Calculos::dispositivo_desde_agente( '' ) );
+	}
+
+	public function test_contrasena_legible() {
+		$clave = AH_Calculos::contrasena_legible( 10 );
+		$this->assertSame( 10, strlen( $clave ) );
+		$this->assertMatchesRegularExpression( '/^[a-hjkmnp-zA-HJ-NP-Z2-9]+$/', $clave );
+		$this->assertSame( 8, strlen( AH_Calculos::contrasena_legible( 3 ) ) );
+	}
 }

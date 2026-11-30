@@ -143,3 +143,17 @@ La verificación **no se simuló**: requiere el dominio público.
 | Administración | *Gestión TI → Boletín*: conteos por estado, estado de envío del correo de confirmación, *Reenviar confirmación*, *Eliminar* y *Exportar CSV* (solo confirmados por defecto, con protección contra inyección de fórmulas) |
 
 **Límites:** el módulo **no envía campañas masivas**. Para enviar un boletín, se exporta el CSV de confirmados y se importa en un servicio de correo (Brevo, Mailchimp, MailerLite), que gestiona la entrega, los rebotes y las estadísticas. Los correos de confirmación usan `wp_mail()`, así que el hosting necesita SMTP. En el entorno local (XAMPP sin SMTP) el panel muestra con honestidad "No se pudo enviar".
+
+## 7. Cuentas de prueba de un solo dispositivo (`class-ah-cuentas-prueba.php`)
+
+Para compartir la tienda con compañeros o evaluadores sin que una cuenta se use en varios equipos a la vez.
+
+| Paso | Implementación |
+|---|---|
+| Creación | *Gestión TI → Cuentas de prueba → Crear cuentas de prueba* (10 por defecto). Usuarios `prueba01`…, correo `pruebaNN@<dominio del sitio>`, rol *Cliente*, correo marcado como confirmado. La contraseña aleatoria (sin caracteres confusos) se muestra una sola vez. |
+| Ligado | El primer inicio de sesión guarda en el navegador una cookie `ah_dispositivo` (40 caracteres aleatorios, 400 días, `HttpOnly`, `SameSite=Lax`). En la base solo se guarda su HMAC y una descripción informativa (por ejemplo *Android · Chrome*) con la fecha. |
+| Bloqueo | En otro dispositivo, `wp_authenticate_user` rechaza el acceso con un mensaje claro. Funciona igual en Android, iPhone, tabletas y computadoras porque depende del navegador, no del sistema. |
+| Administración | La tabla muestra el dispositivo de cada cuenta, *Liberar dispositivo* (también cierra sus sesiones), *Liberar todas* y *Nueva contraseña*. |
+| Restricciones | No pueden recuperar la contraseña por correo ni cambiar correo o contraseña en *Mi cuenta*. |
+
+**Límite honesto:** el sitio reconoce el navegador, no el aparato. Borrar los datos del navegador, el modo incógnito o abrir otro navegador en el mismo equipo cuentan como un dispositivo nuevo; en ese caso el administrador libera la cuenta.
