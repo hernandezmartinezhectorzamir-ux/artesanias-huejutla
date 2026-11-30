@@ -134,7 +134,12 @@ jobs:
         with:
           php-version: '8.2'
           extensions: mysqli, gd, intl, zip
-          tools: wp-cli
+      # WP-CLI directo de su repositorio oficial (la opción "tools: wp-cli" de setup-php fallaba en los pull requests: código 127).
+      - name: Instalar WP-CLI
+        run: |
+          for i in 1 2 3; do curl -fsSL -o wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && break; echo "::warning::Descarga de WP-CLI, intento $i de 3 fallido"; sleep 10; done
+          chmod +x wp-cli.phar && sudo mv wp-cli.phar /usr/local/bin/wp
+          wp --info
       - name: Instalar WordPress, WooCommerce y Rank Math
         run: |
           mkdir sitio && cd sitio
