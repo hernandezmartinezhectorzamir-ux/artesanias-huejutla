@@ -138,10 +138,12 @@ jobs:
       - name: Instalar WordPress, WooCommerce y Rank Math
         run: |
           mkdir sitio && cd sitio
-          wp core download --locale=es_MX
+          # Las descargas desde wordpress.org fallan de vez en cuando: hasta 3 intentos.
+          reintentar() { for i in 1 2 3; do "$@" && return 0; echo "::warning::Intento $i de 3 fallido: $*"; sleep 15; done; return 1; }
+          reintentar wp core download --locale=es_MX --force
           wp config create --dbname=wp_ci --dbuser=root --dbpass=ci --dbhost=127.0.0.1
           wp core install --url=http://127.0.0.1:8080 --title="Artesanías Huejutla" --admin_user=ci --admin_password="$(openssl rand -hex 12)" --admin_email=ci@example.com --skip-email
-          wp plugin install woocommerce seo-by-rank-math --activate
+          reintentar wp plugin install woocommerce seo-by-rank-math --activate
           cp -r ../wp-content/themes/artesanias-huejutla wp-content/themes/
           cp -r ../wp-content/plugins/ah-gestion-ti wp-content/plugins/
           wp theme activate artesanias-huejutla
