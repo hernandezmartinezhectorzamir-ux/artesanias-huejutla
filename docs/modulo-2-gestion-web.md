@@ -120,7 +120,7 @@ Usuarios, sesiones, páginas vistas, tiempo de interacción, fuentes de tráfico
 
 La verificación **no se simuló**: requiere el dominio público.
 
-## 5. Redes sociales y conferencias web
+## 5. Redes sociales y conferencias web — implementado (requisito 2.3)
 
 | Elemento | Implementación |
 |---|---|
@@ -129,7 +129,7 @@ La verificación **no se simuló**: requiere el dominio público.
 | Compartir | Facebook, X, WhatsApp, Pinterest y copiar enlace, en productos y entradas (no requieren cuentas) |
 | Conferencias web | URL de sala o agenda (Google Meet, Zoom, Teams o Calendly) configurable, con botón "Agendar videollamada" en contacto y en la mesa de ayuda |
 
-No se inventaron cuentas oficiales: los campos quedan vacíos hasta que el negocio capture las reales.
+**Estado: terminado.** Los botones para compartir están activos en productos y entradas, y los accesos a perfiles, WhatsApp y videollamada están integrados en el pie, en Contacto y en la mesa de ayuda; cada uno se muestra en cuanto se captura su enlace en *Gestión TI → Ajustes*. No se inventaron cuentas oficiales: el equipo decidió no crear perfiles para esta entrega.
 
 ## 6. Boletín de correo (`class-ah-boletin.php`)
 

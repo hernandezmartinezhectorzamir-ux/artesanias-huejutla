@@ -186,8 +186,8 @@ Estos puntos requieren cuentas o servicios reales y **no se simularon**:
 
 1. Dominio y hosting públicos con HTTPS.
 2. Propiedad de GA4 (ID `G-…`) y propiedad de Search Console (verificación y envío del sitemap).
-3. Cuentas oficiales de Facebook, Instagram, TikTok y WhatsApp Business, y enlace de videollamada.
-4. Pasarela de pago con tarjeta (llaves reales) y datos bancarios reales para transferencia.
+3. (Opcional) Enlaces de las cuentas oficiales de Facebook, Instagram, TikTok, WhatsApp Business y videollamada: la integración está terminada y cada acceso aparece al capturar su enlace en *Gestión TI → Ajustes*.
+4. (Opcional) Pasarela de pago con tarjeta: se retiró a propósito mientras el sitio se comparte para evaluación; activos SPEI y pago contra entrega.
 5. Servidor de correo transaccional (SMTP) para que lleguen las confirmaciones de cuenta, el boletín y las notificaciones de pedidos: crear una cuenta gratuita (por ejemplo Brevo), verificar el remitente, generar una clave SMTP y capturarla en las variables `AH_SMTP_*` del hosting.
 6. Secrets de GitHub para el despliegue y la variable `SITE_URL` para el monitoreo.
 7. Campaña real en Google Ads (fuera del alcance: la campaña está documentada como simulación).
