@@ -30,6 +30,10 @@ final class AH_Rendimiento {
 	 */
 	public static function iniciar() {
 		add_action( 'admin_init', array( __CLASS__, 'aplicar_si_hace_falta' ) );
+		// Al vaciar la caché, WP Super Cache borra wp-content/cache/.htaccess. Sin ese archivo, en modo
+		// Experto Apache entrega las páginas .html.gz como "application/x-gzip" y el navegador las DESCARGA.
+		add_action( 'wp_cache_cleared', array( __CLASS__, 'asegurar_htaccess_cache' ) );
+		add_action( 'init', array( __CLASS__, 'asegurar_htaccess_cache' ), 99 );
 		// Emojis del núcleo: un script y un estilo extra en cada página que el sitio no usa.
 		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 		remove_action( 'wp_print_styles', 'print_emoji_styles' );
@@ -87,6 +91,55 @@ final class AH_Rendimiento {
 			'	</FilesMatch>',
 			'</IfModule>',
 		);
+	}
+
+	/**
+	 * Reglas de wp-content/cache/.htaccess: tipo y codificación de las páginas guardadas comprimidas.
+	 * Son las mismas que genera WP Super Cache.
+	 *
+	 * @return string[]
+	 */
+	public static function reglas_cache() {
+		return array(
+			'<IfModule mod_mime.c>',
+			'  <FilesMatch "\.html\.gz$">',
+			'    ForceType text/html',
+			'    FileETag None',
+			'  </FilesMatch>',
+			'  AddEncoding gzip .gz',
+			'  AddType text/html .gz',
+			'</IfModule>',
+			'<IfModule mod_deflate.c>',
+			'  SetEnvIfNoCase Request_URI \.gz$ no-gzip',
+			'</IfModule>',
+			'<IfModule mod_headers.c>',
+			'  Header set Vary "Accept-Encoding, Cookie"',
+			'  Header set Cache-Control "max-age=3, must-revalidate"',
+			'</IfModule>',
+			'<IfModule mod_expires.c>',
+			'  ExpiresActive On',
+			'  ExpiresByType text/html A3',
+			'</IfModule>',
+			'Options -Indexes',
+		);
+	}
+
+	/**
+	 * Si WP Super Cache está en modo Experto (mod_rewrite) y falta wp-content/cache/.htaccess, lo vuelve a crear.
+	 * Solo revisa si el archivo existe (barato); escribe únicamente cuando falta.
+	 */
+	public static function asegurar_htaccess_cache() {
+		global $wp_cache_mod_rewrite, $cache_path;
+		if ( empty( $wp_cache_mod_rewrite ) ) {
+			return;
+		}
+		$carpeta = ! empty( $cache_path ) ? trailingslashit( $cache_path ) : trailingslashit( WP_CONTENT_DIR ) . 'cache/';
+		$archivo = $carpeta . '.htaccess';
+		if ( file_exists( $archivo ) || ! is_dir( $carpeta ) || ! wp_is_writable( $carpeta ) ) {
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/misc.php';
+		insert_with_markers( $archivo, 'supercache', self::reglas_cache() );
 	}
 
 	/**

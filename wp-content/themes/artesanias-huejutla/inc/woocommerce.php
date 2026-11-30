@@ -141,7 +141,8 @@ add_filter(
 	'woocommerce_product_tabs',
 	static function ( $pestanas ) {
 		if ( isset( $pestanas['additional_information'] ) ) {
-			$pestanas['additional_information']['title'] = __( 'Materiales y medidas', 'artesanias-huejutla' );
+			// En celular se lee "Materiales" para que las tres pestañas quepan sin deslizar.
+			$pestanas['additional_information']['title'] = esc_html__( 'Materiales', 'artesanias-huejutla' ) . '<span class="ah-solo-escritorio"> ' . esc_html__( 'y medidas', 'artesanias-huejutla' ) . '</span>';
 		}
 		return $pestanas;
 	},

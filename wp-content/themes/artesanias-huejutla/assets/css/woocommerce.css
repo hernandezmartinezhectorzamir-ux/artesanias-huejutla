@@ -573,10 +573,10 @@
 
 /* Pedido recibido */
 .woocommerce ul.order_details::before, .woocommerce ul.order_details::after { display: none !important; content: none !important; }
-.ah-gracias { display: grid; gap: 1.4rem; }
+.ah-gracias { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
 .ah-gracias > p:empty { display: none; }
 .ah-gracias__encabezado { display: flex; align-items: center; gap: 1.2rem; margin: 0; padding: 1.5rem 1.7rem; border: 0; border-radius: var(--radio-l); background: var(--olivo-claro); color: var(--olivo-oscuro); }
-.ah-gracias__icono { display: grid; place-items: center; flex: 0 0 64px; height: 64px; border-radius: 50%; background: var(--olivo); color: var(--blanco); box-shadow: 0 0 0 6px rgba(107, 116, 66, .18); }
+.ah-gracias__icono { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--olivo); color: var(--blanco); box-shadow: 0 0 0 6px rgba(107, 116, 66, .18); }
 .ah-contenido .ah-gracias__titulo, .ah-gracias__titulo { margin: 0 0 .25rem; font-size: clamp(1.4rem, 2.6vw, 1.85rem); color: var(--marron); }
 .ah-gracias__texto { margin: 0; font-size: .97rem; overflow-wrap: anywhere; }
 .ah-gracias__etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: none; }
@@ -603,5 +603,19 @@
 	.ah-gracias__encabezado { flex-direction: column; align-items: flex-start; }
 	.woocommerce ul.order_details.ah-gracias__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.ah-gracias__etapas li { font-size: .74rem; }
+	/* En celular la caja exterior sobra: cada bloque ya tiene su propio borde. */
+	.woocommerce-order-received .woocommerce-order { padding: 0; border: 0; background: none; }
+	.ah-gracias__encabezado { padding: 1.3rem 1.2rem; gap: .9rem; }
+	.ah-gracias__icono { width: 52px; height: 52px; }
+	.ah-gracias .woocommerce-bacs-bank-details, .ah-gracias section.woocommerce-order-details, .ah-gracias section.woocommerce-customer-details { padding: 1.1rem 1rem; }
+	.woocommerce ul.order_details.ah-gracias__datos li { padding: .85rem .9rem; }
 }
 .ah-resumen__beneficios .woocommerce-Price-amount, .ah-resumen__beneficios bdi, .ah-entrega__gratis .woocommerce-Price-amount, .ah-entrega__gratis bdi { display: inline !important; white-space: nowrap; }
+
+/* Pestañas del producto en celular: las tres visibles a la vez, sin deslizar. */
+@media (max-width: 560px) {
+	.woocommerce div.product .woocommerce-tabs ul.tabs { gap: 0; overflow: visible; }
+	.woocommerce div.product .woocommerce-tabs ul.tabs li { flex: 1 1 0; min-width: 0; }
+	.woocommerce div.product .woocommerce-tabs ul.tabs li a { height: 100%; display: flex; align-items: center; justify-content: center; padding: .75rem .25rem; font-size: .82rem; line-height: 1.25; text-align: center; white-space: normal; }
+	.ah-solo-escritorio { display: none; }
+}
