@@ -7,7 +7,7 @@ Proyecto de la materia **Gestiones Tecnológicas Empresariales**, de la carrera 
 | Módulo | Qué se implementó | Documento |
 |---|---|---|
 | 1. Marketing digital (SEO/SEM) | SEO on-page con Rank Math, Schema.org, Open Graph, sitemap dinámico, robots.txt, imágenes WebP con ALT/TITLE, video SEO y campaña SEM simulada | [docs/modulo-1-marketing-seo-sem.md](docs/modulo-1-marketing-seo-sem.md) |
-| 2. Gestión web | WordPress/WooCommerce configurados, 15 productos, 6 categorías, envíos, pagos, cupones, blog, GA4 (eventos de comercio electrónico), Search Console, redes sociales y videoconferencia | [docs/modulo-2-gestion-web.md](docs/modulo-2-gestion-web.md) |
+| 2. Gestión web | WordPress/WooCommerce configurados, 27 productos, 6 categorías, envíos, pagos, cupones, blog, GA4 (eventos de comercio electrónico), Search Console, redes sociales y videoconferencia | [docs/modulo-2-gestion-web.md](docs/modulo-2-gestion-web.md) |
 | 3. DevOps | Git (flujo main/develop/feature), CI/CD con GitHub Actions, PHPCS, PHPUnit, prueba de humo, despliegue con respaldo, monitoreo y métricas | [docs/modulo-3-devops.md](docs/modulo-3-devops.md) |
 | 4. ITIL | Catálogo de servicios, mesa de ayuda con flujo ITIL (7 etapas, SLA y matriz de prioridad), permisos y mejora continua PDCA | [docs/modulo-4-itil.md](docs/modulo-4-itil.md) |
 
@@ -85,11 +85,13 @@ artesanias-huejutla-wp/
    wp theme activate artesanias-huejutla
    wp plugin activate ah-gestion-ti
    wp ah sembrar          # configura WooCommerce y Rank Math y carga el contenido inicial (idempotente)
+   wp ah productos        # sincroniza solo el catálogo (crea productos y actualiza precios) sin tocar existencias
    wp rewrite structure '/%postname%/'
    ```
 6. Abre `http://localhost/artesanias-wp/`. La administración está en `/wp-admin/` → menú **Gestión TI**.
 
 ### 4.2 Servidor público (producción)
+**Hosting gratuito (InfinityFree):** guía paso a paso en [docs/despliegue-infinityfree.md](docs/despliegue-infinityfree.md). La base de datos es la MySQL incluida en InfinityFree (WordPress no funciona con PostgreSQL/Supabase); `scripts/preparar-migracion.sh` genera la base con las URL cambiadas y el despliegue automático funciona por FTP.
 
 1. Hosting con PHP 8.x, MySQL 8 o MariaDB 10.6+, HTTPS (Let's Encrypt) y acceso SSH con WP-CLI.
 2. Usa `config/wp-config-produccion.example.php` como base. Las credenciales se leen de variables de entorno, y debe usarse un usuario de base de datos dedicado, **nunca root**.
@@ -122,13 +124,18 @@ artesanias-huejutla-wp/
 | Rank Math SEO | Títulos y descripciones, Schema.org, Open Graph, sitemap XML, SEO de imágenes, migas de pan | wordpress.org |
 | **Artesanías Huejutla – Gestión TI** | Desarrollo propio (este repositorio) | — |
 
-Pasarelas con tarjeta **preparadas, sin credenciales**: Mercado Pago, Stripe o PayPal se instalan desde Plugins y se configuran con las llaves reales de la cuenta del negocio. En pruebas solo están activos **transferencia (SPEI)** y **pago contra entrega**, que no procesan dinero ni piden datos de tarjeta.
+**Medios de pago:** solo **transferencia (SPEI)** y **pago contra entrega**, que no procesan dinero ni piden datos de tarjeta. Es una decisión deliberada mientras el sitio se comparte para evaluación: nadie puede capturar una tarjeta. Para cobrar con tarjeta se instalan los plugins oficiales de Mercado Pago o PayPal Payments y se configuran primero con credenciales de prueba (sandbox); el tema ya está preparado para mostrarlos.
+
+**Finalizar compra:** datos de envío → *Forma de entrega* en tarjetas con fecha estimada en días hábiles (envío a domicilio / recoger en taller, aviso de cuánto falta para el envío gratis) → *Medios de pago* en tarjetas; a la derecha, *Resumen de compra* fijo con miniaturas, envío, total, ahorro y botón **Pagar y finalizar** (ahí también se muestran los botones propios de PayPal). *Pedido recibido* muestra agradecimiento, etapas y datos del pedido.
 
 ## 7. Funcionalidades principales
 
 - **Tienda:** catálogo con búsqueda, filtros por categoría y rango de precio, ordenamiento, fichas con galería y zoom, atributos (materiales, lugar de elaboración y medidas), existencias, relacionados, favoritos y botones para compartir.
-- **Compra:** carrito con cupones y barra de envío gratis, checkout clásico, envíos (estándar $120, express $220, gratis desde $999, recoger en taller) y Mi cuenta con la sección *Soporte*.
+- **Compra:** carrito con cupones y barra de envío gratis, checkout clásico, envíos (estándar $120, express $220, gratis desde $299, recoger en taller) y Mi cuenta con la sección *Soporte*.
 - **Mis compras:** seguimiento de cada pedido (Compra confirmada → En preparación → En camino → Entregado) con fecha y hora de cada etapa, fecha estimada en días hábiles e indicador *A tiempo/Retrasado*, panel lateral con línea de tiempo, paquetería y número de guía, notificaciones en la campana del encabezado, correo al salir a ruta, botones *Ayuda con mi compra*, *Volver a comprar*, *Opinar* y *Comprobante*. Quien compra sin cuenta usa **Rastrear pedido** (número + correo). El personal captura paquetería y guía en el pedido y lo marca **En camino** (estado nuevo de WooCommerce).
+- **Boletín de correo:** formulario en el pie de todas las páginas y shortcode `[ah_boletin]`, con consentimiento explícito, doble confirmación por correo y enlace de baja en cada mensaje. La lista se administra en *Gestión TI → Boletín* (conteos por estado, reenviar confirmación, eliminar y exportar a CSV). **El envío de campañas no está incluido:** se exporta la lista de confirmados a un servicio de correo (Brevo, Mailchimp…), y los correos de confirmación necesitan SMTP.
+- **Cuentas con correo verificado:** con *Gestión TI → Ajustes → Cuentas de clientes* activo, quien se registra recibe un correo con un enlace único (vigente 48 h, de un solo uso; en la base de datos solo se guarda su HMAC). Hasta confirmar no puede iniciar sesión, y el mensaje de error ofrece reenviar el enlace (máximo uno cada 2 minutos). Al confirmar, la sesión se inicia sola. El administrador ve la columna *Correo confirmado* en Usuarios y puede reenviar el enlace o marcar la cuenta como confirmada. Las cuentas creadas antes de activar la opción no cambian.
+- **Correo saliente:** por SMTP con las constantes `AH_SMTP_*` de `wp-config.php` (ver [config/wp-config-produccion.example.php](config/wp-config-produccion.example.php) y `.env.example`). En local, `define( 'AH_CORREO_LOCAL', true );` guarda los correos en *Gestión TI → Correos (local)* en lugar de enviarlos, para probar los flujos sin servidor de correo.
 - **Contenido:** blog con 5 artículos SEO (imagen destacada, categoría, fecha, autor, compartir y productos relacionados), además de Nosotros, Historia de los artesanos, Contacto, FAQ, Mesa de ayuda, Servicios, Aviso de privacidad, Términos y Envíos y devoluciones.
 - **Gestión TI:** tablero con indicadores reales, mesa de ayuda, servicios, PDCA, SEM, monitoreo y ajustes.
 
@@ -151,13 +158,14 @@ Pasarelas con tarjeta **preparadas, sin credenciales**: Mercado Pago, Stripe o P
 
 - **Monitoreo:** *Gestión TI → Monitoreo* muestra disponibilidad, tiempo de respuesta (promedio y p95), errores HTTP, MTTR, errores de PHP y recursos del servidor, todo calculado **con muestras reales**. El endpoint `/wp-json/ah/v1/salud` sirve para monitores externos, y el workflow `monitoreo.yml` corre cada 30 minutos junto con una auditoría Lighthouse semanal.
 - **Mesa de ayuda:** página pública `/mesa-de-ayuda/` y panel *Gestión TI → Mesa de ayuda*. El flujo es Registro → Clasificación → Priorización → Asignación → Diagnóstico → Resolución → Cierre, con SLA por prioridad. Los clientes solo pueden ver sus propios tickets.
-- **Mejora continua:** reportes PDCA en *Gestión TI → Mejora continua* y plantilla en [docs/plantillas/reporte-mejora-continua.md](docs/plantillas/reporte-mejora-continua.md).
+- **Mejora continua:** reportes PDCA en *Gestión TI → Mejora continua*, plantilla en [docs/plantillas/reporte-mejora-continua.md](docs/plantillas/reporte-mejora-continua.md) y primer reporte con datos reales en [docs/mejora-continua/reporte-2026-11.md](docs/mejora-continua/reporte-2026-11.md).
+- **Caché:** WP Super Cache sirve las páginas públicas en unos 25 ms (antes, 1.6–1.9 s) y excluye carrito, pago, cuenta, Mis compras y usuarios con sesión ([módulo 3, §5.4](docs/modulo-3-devops.md)).
 
 ## 11. Pruebas
 
 ```bash
 composer install
-composer test            # PHPUnit (8 pruebas, 29 aserciones)
+composer test            # PHPUnit (12 pruebas, 42 aserciones)
 vendor/bin/phpcs         # WordPress Coding Standards + seguridad + compatibilidad PHP
 bash scripts/prueba-humo.sh http://localhost/artesanias-wp
 ```
@@ -178,9 +186,9 @@ Estos puntos requieren cuentas o servicios reales y **no se simularon**:
 
 1. Dominio y hosting públicos con HTTPS.
 2. Propiedad de GA4 (ID `G-…`) y propiedad de Search Console (verificación y envío del sitemap).
-3. Cuentas oficiales de Facebook, Instagram, TikTok y WhatsApp Business, y enlace de videollamada.
-4. Pasarela de pago con tarjeta (llaves reales) y datos bancarios reales para transferencia.
-5. Servidor de correo transaccional (SMTP) para que lleguen las notificaciones.
+3. (Opcional) Enlaces de las cuentas oficiales de Facebook, Instagram, TikTok, WhatsApp Business y videollamada: la integración está terminada y cada acceso aparece al capturar su enlace en *Gestión TI → Ajustes*.
+4. (Opcional) Pasarela de pago con tarjeta: se retiró a propósito mientras el sitio se comparte para evaluación; activos SPEI y pago contra entrega.
+5. Servidor de correo transaccional (SMTP) para que lleguen las confirmaciones de cuenta, el boletín y las notificaciones de pedidos: crear una cuenta gratuita (por ejemplo Brevo), verificar el remitente, generar una clave SMTP y capturarla en las variables `AH_SMTP_*` del hosting.
 6. Secrets de GitHub para el despliegue y la variable `SITE_URL` para el monitoreo.
 7. Campaña real en Google Ads (fuera del alcance: la campaña está documentada como simulación).
 

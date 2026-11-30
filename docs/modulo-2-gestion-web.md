@@ -18,18 +18,18 @@
 
 **Categorías:** Cestería de palma · Textiles bordados · Canastas artesanales · Decoración tradicional · Accesorios artesanales · Regalos mexicanos. Cada una tiene imagen, descripción y SEO propio.
 
-**Productos de la especificación:**
+**Productos de la especificación** (precios rebajados el 24/11/2026 a petición del equipo; la especificación original listaba tazón $150 antes $180, rebozo $850, cesta $120, canasta $250 antes $290, bolsa $320 y mantel $450 antes $520):
 
-| SKU | Producto | Precio | Categoría |
+| SKU | Producto | Precio actual | Categoría |
 |---|---|---|---|
-| AH-001 | Tazón Huasteco Decorado | **$150** (antes $180) | Decoración tradicional |
-| AH-002 | Rebozo Tenango Bordado | **$850** | Textiles bordados |
-| AH-003 | Cesta de Palma con Tapa | **$120** | Cestería de palma |
-| AH-004 | Canasta de Palma Tejida | **$250** (antes $290) | Canastas artesanales |
-| AH-005 | Bolsa Artesanal de Palma | **$320** | Accesorios artesanales |
-| AH-006 | Mantel Bordado a Mano | **$450** (antes $520) | Textiles bordados |
+| AH-001 | Tazón Huasteco Decorado | **$109** (antes $129) | Decoración tradicional |
+| AH-002 | Rebozo Tenango Bordado | **$499** (antes $599) | Textiles bordados |
+| AH-003 | Cesta de Palma con Tapa | **$89** | Cestería de palma |
+| AH-004 | Canasta de Palma Tejida | **$189** (antes $219) | Canastas artesanales |
+| AH-005 | Bolsa Artesanal de Palma | **$199** (antes $239) | Accesorios artesanales |
+| AH-006 | Mantel Bordado a Mano | **$339** (antes $389) | Textiles bordados |
 
-Además hay 9 productos complementarios (AH-007 a AH-015) para que todas las categorías tengan contenido, incluido uno **agotado** para mostrar ese estado. Cada producto tiene descripción corta y larga, cuidados, atributos visibles (**Materiales, Lugar de elaboración, Medidas**), galería, existencias y SEO propio.
+Además hay 21 productos complementarios (AH-007 a AH-027, de $59 a $549; 15 de los 27 productos tienen descuento) para que todas las categorías tengan varias piezas, incluido uno **agotado** para mostrar ese estado. Cada producto tiene descripción corta y larga, cuidados, atributos visibles (**Materiales, Lugar de elaboración, Medidas**), galería, existencias y SEO propio. El catálogo se sincroniza con `wp ah productos`, que crea los productos nuevos y actualiza precios y textos sin tocar las existencias.
 
 ### 1.3 Operación desde el administrador
 
@@ -42,7 +42,7 @@ Además hay 9 productos complementarios (AH-007 a AH-015) para que todas las cat
 | Descuentos | Marketing → Cupones (`HUASTECA10` 10 %, `ENVIOGRATIS`, `ARTESANO50` $50 desde $500) |
 | Pedidos y estados | WooCommerce → Pedidos (Pendiente, Procesando, En espera, Completado, Cancelado, Reembolsado) |
 | Clientes | WooCommerce → Clientes |
-| Envíos | WooCommerce → Ajustes → Envío → zona **México**: estándar $120 (3–7 días), express $220 (1–3 días), **gratis desde $999**, recoger en taller (sin costo) |
+| Envíos | WooCommerce → Ajustes → Envío → zona **México**: estándar $120 (3–7 días), express $220 (1–3 días), **gratis desde $299**, recoger en taller (sin costo) |
 | Pagos | WooCommerce → Ajustes → Pagos |
 
 ### 1.4 Métodos de pago
@@ -120,7 +120,7 @@ Usuarios, sesiones, páginas vistas, tiempo de interacción, fuentes de tráfico
 
 La verificación **no se simuló**: requiere el dominio público.
 
-## 5. Redes sociales y conferencias web
+## 5. Redes sociales y conferencias web — implementado (requisito 2.3)
 
 | Elemento | Implementación |
 |---|---|
@@ -129,4 +129,17 @@ La verificación **no se simuló**: requiere el dominio público.
 | Compartir | Facebook, X, WhatsApp, Pinterest y copiar enlace, en productos y entradas (no requieren cuentas) |
 | Conferencias web | URL de sala o agenda (Google Meet, Zoom, Teams o Calendly) configurable, con botón "Agendar videollamada" en contacto y en la mesa de ayuda |
 
-No se inventaron cuentas oficiales: los campos quedan vacíos hasta que el negocio capture las reales.
+**Estado: terminado.** Los botones para compartir están activos en productos y entradas, y los accesos a perfiles, WhatsApp y videollamada están integrados en el pie, en Contacto y en la mesa de ayuda; cada uno se muestra en cuanto se captura su enlace en *Gestión TI → Ajustes*. No se inventaron cuentas oficiales: el equipo decidió no crear perfiles para esta entrega.
+
+## 6. Boletín de correo (`class-ah-boletin.php`)
+
+| Paso | Implementación |
+|---|---|
+| Suscripción | Franja "Recibe novedades de la Huasteca" en el pie de todas las páginas, o shortcode `[ah_boletin]` en cualquier página |
+| Consentimiento | Casilla obligatoria con enlace al aviso de privacidad. Se guardan la fecha del consentimiento y una huella HMAC de la IP (no la IP en claro) |
+| Doble confirmación | Se envía un correo con un enlace único (token aleatorio de 32 caracteres). El correo queda *Pendiente* hasta que la persona lo abre |
+| Baja | Cada correo incluye un enlace de baja de un clic. El administrador puede eliminar el registro definitivamente (derecho de cancelación) |
+| Seguridad | Nonce, honeypot, límite de 5 intentos por IP cada 10 minutos, validación del destino de regreso (sin redirecciones abiertas) y el mismo mensaje exista o no el correo (no revela quién está suscrito) |
+| Administración | *Gestión TI → Boletín*: conteos por estado, estado de envío del correo de confirmación, *Reenviar confirmación*, *Eliminar* y *Exportar CSV* (solo confirmados por defecto, con protección contra inyección de fórmulas) |
+
+**Límites:** el módulo **no envía campañas masivas**. Para enviar un boletín, se exporta el CSV de confirmados y se importa en un servicio de correo (Brevo, Mailchimp, MailerLite), que gestiona la entrega, los rebotes y las estadísticas. Los correos de confirmación usan `wp_mail()`, así que el hosting necesita SMTP. En el entorno local (XAMPP sin SMTP) el panel muestra con honestidad "No se pudo enviar".

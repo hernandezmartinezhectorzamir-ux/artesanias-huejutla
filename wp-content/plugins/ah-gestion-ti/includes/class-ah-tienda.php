@@ -19,6 +19,24 @@ final class AH_Tienda {
 		add_filter( 'woocommerce_package_rates', array( __CLASS__, 'ocultar_estandar_si_gratis' ), 20 );
 		add_action( 'woocommerce_before_cart_table', array( __CLASS__, 'aviso_envio_gratis' ) );
 		add_action( 'woocommerce_review_order_before_payment', array( __CLASS__, 'aviso_pago_demo' ) );
+		add_filter( 'supercacherewriteconditions', array( __CLASS__, 'cache_sin_carrito' ) );
+	}
+
+	/**
+	 * WP Super Cache en modo mod_rewrite: Apache entrega la página guardada sin pasar por PHP.
+	 * Sus reglas solo excluyen a usuarios con sesión; aquí se excluye también a quien tiene
+	 * productos en el carrito, para que nunca vea un contador del carrito en cero ni datos ajenos.
+	 *
+	 * @param string[] $condiciones Condiciones RewriteCond generadas por el plugin.
+	 * @return string[]
+	 */
+	public static function cache_sin_carrito( $condiciones ) {
+		foreach ( $condiciones as $i => $condicion ) {
+			if ( false !== strpos( $condicion, '%{HTTP:Cookie}' ) && false === strpos( $condicion, 'woocommerce_items_in_cart' ) ) {
+				$condiciones[ $i ] = str_replace( '|wp-postpass_', '|woocommerce_items_in_cart|wp_woocommerce_session_|woocommerce_cart_hash|wp-postpass_', $condicion );
+			}
+		}
+		return $condiciones;
 	}
 
 	/**
@@ -93,6 +111,11 @@ final class AH_Tienda {
 		if ( 'production' === wp_get_environment_type() ) {
 			return;
 		}
-		echo '<p class="ah-aviso-demo">' . esc_html__( 'Entorno de pruebas: los pedidos usan métodos de pago fuera de línea (transferencia o contra entrega). No se procesan cobros ni se solicitan datos de tarjeta.', 'ah-gestion-ti' ) . '</p>';
+		$disponibles = function_exists( 'WC' ) && WC()->payment_gateways() ? array_keys( WC()->payment_gateways()->get_available_payment_gateways() ) : array();
+		$en_linea    = array_diff( $disponibles, array( 'bacs', 'cod', 'cheque' ) );
+		$texto       = $en_linea
+			? __( 'Entorno de pruebas: las pasarelas en línea deben usar credenciales y tarjetas de prueba (sandbox) de Mercado Pago o PayPal. No uses tarjetas reales.', 'ah-gestion-ti' )
+			: __( 'Entorno de pruebas: los pedidos usan métodos de pago fuera de línea (transferencia o contra entrega). No se procesan cobros ni se solicitan datos de tarjeta.', 'ah-gestion-ti' );
+		echo '<p class="ah-aviso-demo">' . esc_html( $texto ) . '</p>';
 	}
 }

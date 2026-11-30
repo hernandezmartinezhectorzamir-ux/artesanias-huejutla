@@ -17,7 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'AH_GTI_VERSION', '1.0.0' );
-define( 'AH_GTI_DB_VERSION', '1.0' );
+define( 'AH_GTI_DB_VERSION', '1.1' );
 define( 'AH_GTI_ARCHIVO', __FILE__ );
 define( 'AH_GTI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AH_GTI_URL', plugin_dir_url( __FILE__ ) );
@@ -38,6 +38,10 @@ require_once AH_GTI_DIR . 'includes/class-ah-favoritos.php';
 require_once AH_GTI_DIR . 'includes/class-ah-tablero.php';
 require_once AH_GTI_DIR . 'includes/class-ah-tienda.php';
 require_once AH_GTI_DIR . 'includes/class-ah-mis-compras.php';
+require_once AH_GTI_DIR . 'includes/class-ah-boletin.php';
+require_once AH_GTI_DIR . 'includes/class-ah-correo.php';
+require_once AH_GTI_DIR . 'includes/class-ah-verificacion.php';
+require_once AH_GTI_DIR . 'includes/class-ah-rendimiento.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once AH_GTI_DIR . 'includes/class-ah-cli.php';
@@ -49,7 +53,8 @@ register_deactivation_hook( __FILE__, array( 'AH_Instalador', 'desactivar' ) );
 add_action(
 	'plugins_loaded',
 	static function () {
-		AH_Instalador::verificar_version();
+		// En init: el rol usa textos traducibles y las traducciones se cargan a partir de init.
+		add_action( 'init', array( 'AH_Instalador', 'verificar_version' ), 1 );
 		AH_Ajustes::iniciar();
 		AH_Mesa_Ayuda_Publica::iniciar();
 		AH_Mesa_Ayuda_Admin::iniciar();
@@ -63,6 +68,10 @@ add_action(
 		AH_Tablero::iniciar();
 		AH_Tienda::iniciar();
 		AH_Mis_Compras::iniciar();
+		AH_Boletin::iniciar();
+		AH_Correo::iniciar();
+		AH_Verificacion::iniciar();
+		AH_Rendimiento::iniciar();
 	}
 );
 
@@ -94,4 +103,16 @@ function ah_gti_whatsapp_url( $mensaje = '' ) {
 	}
 	$texto = $mensaje ? $mensaje : ah_gti_opcion( 'whatsapp_mensaje', 'Hola, me interesa una artesanía de Huejutla.' );
 	return 'https://wa.me/' . $numero . '?text=' . rawurlencode( $texto );
+}
+
+/**
+ * Versión de un recurso según su fecha de modificación, para que el navegador
+ * descargue la copia nueva en cuanto cambia el archivo.
+ *
+ * @param string $ruta Ruta relativa a la carpeta del plugin.
+ * @return string
+ */
+function ah_gti_version_archivo( $ruta ) {
+	$archivo = AH_GTI_DIR . ltrim( $ruta, '/' );
+	return AH_GTI_VERSION . ( file_exists( $archivo ) ? '.' . filemtime( $archivo ) : '' );
 }

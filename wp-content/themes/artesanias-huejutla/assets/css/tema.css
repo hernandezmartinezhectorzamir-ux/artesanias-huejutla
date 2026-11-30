@@ -202,6 +202,26 @@ body.ah-sin-scroll { overflow: hidden; }
 /* ---------- 5. Pie ---------- */
 .ah-pie { background: var(--marron-oscuro); color: var(--beige); margin-top: 0; }
 .ah-greca { height: 16px; background: var(--crema-2) var(--greca) repeat-x center / 32px 16px; }
+
+/* Boletín (franja superior del pie y shortcode [ah_boletin]) */
+.ah-boletin { background: var(--marron); border-bottom: 1px solid rgba(228, 211, 184, .12); }
+.ah-boletin__interior { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.5rem 3rem; align-items: center; padding-block: 2.6rem; }
+.ah-boletin__titulo { font-family: var(--f-titulo); font-size: clamp(1.35rem, 2.4vw, 1.75rem); color: var(--crema); margin: 0 0 .4rem; }
+.ah-boletin__texto p { margin: 0; color: #d8c8af; font-size: .95rem; }
+.ah-boletin__form .ah-oculto { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ah-boletin__campos { display: flex; gap: .6rem; }
+.ah-boletin__campos input[type="email"] { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: .7rem 1rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--blanco); color: var(--gris); font: inherit; }
+.ah-boletin__campos input[type="email"]:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.ah-boletin__campos .ah-boton { flex: 0 0 auto; min-height: 48px; }
+.ah-boletin__consentimiento { display: flex; gap: .55rem; align-items: flex-start; margin-top: .75rem; font-size: .82rem; line-height: 1.45; color: #d8c8af; cursor: pointer; }
+.ah-boletin__consentimiento input { margin-top: .2rem; width: 1rem; height: 1rem; accent-color: var(--terracota); flex-shrink: 0; }
+.ah-boletin__consentimiento a { color: var(--crema); text-decoration: underline; font-size: inherit; }
+.ah-boletin__aviso { margin: .8rem 0 0; padding: .6rem .9rem; border-radius: var(--radio-s); font-size: .88rem; font-weight: 600; }
+.ah-boletin__aviso--ok { background: var(--olivo-claro); color: var(--olivo-oscuro); }
+.ah-boletin__aviso--error { background: var(--terracota-claro); color: var(--error); }
+/* Fuera del pie (shortcode en una página) usa colores sobre fondo claro. */
+.ah-contenido .ah-boletin__consentimiento { color: var(--gris-suave); }
+.ah-contenido .ah-boletin__consentimiento a { color: var(--terracota); }
 .ah-pie__principal { padding-block: 4rem 3rem; }
 .ah-pie__rejilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 2.5rem; }
 .ah-pie__marca p { margin-top: 1.1rem; font-size: .93rem; max-width: 330px; color: #d8c8af; }
@@ -354,10 +374,20 @@ body.ah-sin-scroll { overflow: hidden; }
 .ah-compartir__boton { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--borde); background: var(--blanco); color: var(--marron); display: grid; place-items: center; transition: all var(--transicion); }
 .ah-compartir__boton:hover { background: var(--terracota); border-color: var(--terracota); color: var(--blanco); transform: translateY(-2px); }
 
-.nav-links .page-numbers, .woocommerce-pagination .page-numbers { display: inline-grid; place-items: center; min-width: 42px; height: 42px; padding: 0 .6rem; border-radius: 999px; border: 1.5px solid var(--borde); background: var(--blanco); color: var(--marron); font-weight: 700; }
-.nav-links .page-numbers.current, .nav-links a.page-numbers:hover { background: var(--marron); color: var(--crema); border-color: var(--marron); }
-.pagination { margin-top: 2.5rem; text-align: center; }
-.pagination .nav-links { display: inline-flex; gap: .4rem; }
+/* Paginación (blog y tienda): píldora con números separados y página actual destacada. */
+.pagination, .woocommerce nav.woocommerce-pagination { margin: 3rem 0 0; text-align: center; }
+.pagination .nav-links, .woocommerce nav.woocommerce-pagination ul.page-numbers { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem; margin: 0; padding: .4rem; list-style: none; border: 1px solid var(--borde) !important; border-radius: 999px; background: var(--blanco); box-shadow: var(--sombra-s); white-space: normal; }
+.woocommerce nav.woocommerce-pagination ul.page-numbers li { display: block; margin: 0; padding: 0; border: 0 !important; float: none; overflow: visible; }
+.nav-links .page-numbers, .woocommerce nav.woocommerce-pagination ul li .page-numbers { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 42px; height: 42px; margin: 0; padding: 0 .85rem; border: 0; border-radius: 999px; background: transparent; color: var(--marron); font-family: var(--f-texto); font-size: .95rem; font-weight: 700; line-height: 1; text-decoration: none; transition: background var(--transicion), color var(--transicion), transform var(--transicion); }
+.nav-links a.page-numbers:hover, .woocommerce nav.woocommerce-pagination ul li a.page-numbers:hover, .woocommerce nav.woocommerce-pagination ul li a.page-numbers:focus { background: var(--crema-2); color: var(--terracota); }
+.nav-links a.page-numbers:focus-visible, .woocommerce nav.woocommerce-pagination ul li a.page-numbers:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.nav-links .page-numbers.current, .woocommerce nav.woocommerce-pagination ul li span.page-numbers.current { background: var(--terracota); color: var(--blanco); box-shadow: 0 6px 16px rgba(181, 83, 47, .3); }
+.nav-links .page-numbers.dots, .woocommerce nav.woocommerce-pagination ul li span.page-numbers.dots { min-width: 24px; padding: 0; color: var(--gris-suave); background: none; box-shadow: none; }
+.nav-links .page-numbers.prev, .nav-links .page-numbers.next, .woocommerce nav.woocommerce-pagination ul li .page-numbers.prev, .woocommerce nav.woocommerce-pagination ul li .page-numbers.next { padding: 0 1.1rem; background: var(--crema); }
+.nav-links a.page-numbers.prev:hover, .nav-links a.page-numbers.next:hover, .woocommerce nav.woocommerce-pagination ul li a.page-numbers.prev:hover, .woocommerce nav.woocommerce-pagination ul li a.page-numbers.next:hover { background: var(--marron); color: var(--crema); }
+.ah-paginacion__flecha { font-size: 1.05rem; line-height: 1; }
+.ah-paginacion__texto, .woocommerce nav.woocommerce-pagination ul li .page-numbers .ah-paginacion__texto { font-weight: 700; }
+@media (max-width: 480px) { .ah-paginacion__texto { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; } .nav-links .page-numbers.prev, .nav-links .page-numbers.next, .woocommerce nav.woocommerce-pagination ul li .page-numbers.prev, .woocommerce nav.woocommerce-pagination ul li .page-numbers.next { padding: 0 .85rem; } }
 
 /* ---------- 8. Servicios, mesa de ayuda y contacto ---------- */
 .ah-servicio { transition: transform var(--transicion), box-shadow var(--transicion); }
@@ -403,7 +433,39 @@ body.ah-sin-scroll { overflow: hidden; }
 	.ah-menu a { padding-inline: .45rem; }
 }
 
+/* Proceso artesanal en video (portada) y videos en páginas ([ah_video]) */
+.ah-proceso { overflow: hidden; }
+.ah-proceso__rejilla { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.ah-proceso__intro { color: var(--gris-suave); max-width: 46ch; margin-bottom: 1.6rem; }
+.ah-proceso__capitulos { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; counter-reset: none; }
+.ah-proceso__capitulo { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: .95rem 1.1rem 1.15rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--blanco); color: var(--gris); text-decoration: none !important; overflow: hidden; transition: border-color var(--transicion), box-shadow var(--transicion), transform var(--transicion); }
+.ah-proceso__capitulo:hover { border-color: var(--terracota); transform: translateX(4px); }
+.ah-proceso__capitulo:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.ah-proceso__capitulo.is-activo { border-color: var(--marron); box-shadow: var(--sombra); }
+.ah-proceso__numero { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--crema-2); color: var(--marron); font-family: var(--f-titulo); font-weight: 700; transition: background var(--transicion), color var(--transicion); }
+.ah-proceso__capitulo.is-activo .ah-proceso__numero { background: var(--terracota); color: var(--blanco); }
+.ah-proceso__info strong { display: block; color: var(--marron); font-size: 1rem; }
+.ah-proceso__info span { display: block; font-size: .85rem; color: var(--gris-suave); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ah-proceso__duracion { font-size: .8rem; font-weight: 700; color: var(--gris-suave); font-variant-numeric: tabular-nums; }
+.ah-proceso__barra { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.ah-proceso__barra span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--terracota), var(--oro)); }
+.ah-proceso__nota { margin: 1rem 0 0; font-size: .8rem; color: var(--gris-suave); font-style: italic; }
+.ah-proceso__pantalla { position: relative; margin: 0; }
+.ah-proceso__pantalla::before { content: ""; position: absolute; inset: -18px 18px 18px -18px; border-radius: var(--radio-l); background: var(--olivo-claro); z-index: 0; }
+.ah-proceso__video { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: var(--radio-l); background: var(--marron-oscuro); box-shadow: var(--sombra-l); object-fit: cover; }
+.ah-proceso__rotulo { position: absolute; z-index: 2; top: 1rem; left: 1rem; margin: 0; display: inline-flex; gap: .5rem; align-items: center; padding: .35rem .8rem; border-radius: 999px; background: rgba(42, 29, 22, .78); color: var(--crema); font-size: .8rem; font-weight: 700; pointer-events: none; backdrop-filter: blur(4px); }
+.ah-proceso__rotulo [data-ah-proceso-n] { color: var(--oro); font-variant-numeric: tabular-nums; }
+.ah-video { margin: 1.8rem 0; }
+.ah-video iframe, .ah-video video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: var(--radio); background: var(--marron-oscuro); }
+.ah-video figcaption { margin-top: .6rem; font-size: .9rem; color: var(--gris-suave); }
+.ah-video figcaption strong { color: var(--marron); }
+.ah-video__ia { display: block; margin-top: .25rem; font-size: .78rem; font-style: italic; }
+.ah-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin: 1.5rem 0; }
+.ah-videos .ah-video { margin: 0; }
+
 @media (max-width: 1024px) {
+	.ah-proceso__rejilla { grid-template-columns: 1fr; }
+	.ah-proceso__pantalla { order: -1; margin: 0 18px 0 18px; }
 	html { scroll-padding-top: 150px; }
 	.ah-boton-menu { display: grid; }
 	.ah-anuncio__interior { display: block; text-align: center; }
@@ -440,6 +502,7 @@ body.ah-sin-scroll { overflow: hidden; }
 	.ah-opiniones, .ah-rejilla-entradas { grid-template-columns: repeat(2, 1fr); }
 	.ah-servicios-mini { grid-template-columns: repeat(2, 1fr); }
 	.ah-pie__rejilla { grid-template-columns: 1fr 1fr; }
+	.ah-boletin__interior { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 782px) {
@@ -447,6 +510,9 @@ body.ah-sin-scroll { overflow: hidden; }
 }
 
 @media (max-width: 768px) {
+	.ah-proceso__capitulo { grid-template-columns: auto minmax(0, 1fr); }
+	.ah-proceso__duracion { display: none; }
+	.ah-proceso__pantalla::before { inset: -10px 10px 10px -10px; }
 	.ah-encabezado-seccion--fila { flex-direction: column; align-items: flex-start; }
 	.ah-beneficios__rejilla { grid-template-columns: 1fr; }
 	.ah-beneficio { padding: 1.1rem .5rem; }
@@ -479,6 +545,8 @@ body.ah-sin-scroll { overflow: hidden; }
 	.ah-categoria__info strong { font-size: 1.1rem; }
 	.ah-servicios-mini { grid-template-columns: 1fr; }
 	.ah-pie__rejilla { grid-template-columns: 1fr; gap: 2rem; }
+	.ah-boletin__campos { flex-direction: column; }
+	.ah-boletin__campos .ah-boton { width: 100%; }
 	.ah-pie__inferior-interior { flex-direction: column; text-align: center; }
 	.ah-historia__collage { padding: 0 2rem 2rem 0; }
 	.ah-arriba { left: auto; right: 1rem; bottom: 5.6rem; }

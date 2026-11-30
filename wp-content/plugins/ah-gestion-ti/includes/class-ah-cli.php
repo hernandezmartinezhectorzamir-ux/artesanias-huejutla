@@ -60,6 +60,86 @@ class AH_CLI {
 	}
 
 	/**
+	 * Sincroniza solo el catálogo (imágenes, categorías y productos) con datos-demo/contenido.php.
+	 *
+	 * Crea los productos nuevos y actualiza nombre, precios, descripciones e imágenes de los
+	 * existentes, sin tocar sus existencias (ventas reales), páginas ni ajustes.
+	 *
+	 * ## EJEMPLOS
+	 *
+	 *     wp ah productos
+	 *
+	 * @subcommand productos
+	 *
+	 * @when after_wp_load
+	 */
+	public function productos_cmd() {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			WP_CLI::error( 'WooCommerce debe estar activo.' );
+		}
+		$contenido = require AH_GTI_DIR . 'datos-demo/contenido.php';
+		$this->importar_imagenes( $contenido['imagenes'] );
+		$categorias = $this->categorias( $contenido['categorias'] );
+		$this->productos( $contenido['productos'], $categorias, true );
+		if ( function_exists( 'wc_delete_product_transients' ) ) {
+			wc_delete_product_transients();
+		}
+		WP_CLI::success( 'Catálogo sincronizado (existencias conservadas).' );
+	}
+
+	/**
+	 * Aplica las optimizaciones de entrega: reglas de compresión y caché del navegador, y
+	 * WP Super Cache en modo mod_rewrite (Apache sirve las páginas guardadas sin PHP ni MySQL,
+	 * comprimidas con gzip). Quien tiene sesión o productos en el carrito siempre recibe la página dinámica.
+	 *
+	 * En un hosting sin terminal: WP Super Cache → Avanzado → "Expert" → "Update Mod_Rewrite Rules".
+	 *
+	 * ## EJEMPLOS
+	 *
+	 *     wp ah rendimiento
+	 *
+	 * @when after_wp_load
+	 */
+	public function rendimiento() {
+		WP_CLI::log( AH_Rendimiento::aplicar() ? '✔ Compresión y caché del navegador en .htaccess' : '✖ No se pudo escribir el .htaccess' );
+
+		if ( ! function_exists( 'wp_cache_setting' ) || ! defined( 'WPCACHEHOME' ) ) {
+			WP_CLI::warning( 'WP Super Cache no está activo: se omite el modo mod_rewrite.' );
+			return;
+		}
+		require_once WPCACHEHOME . 'inc/htaccess.php';
+		// En la terminal, DOCUMENT_ROOT falta o viene con barras de Windows: se deduce de la ruta de WordPress y de su URL.
+		$ruta                     = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$raiz                     = untrailingslashit( str_replace( '\\', '/', ABSPATH ) );
+		$_SERVER['DOCUMENT_ROOT'] = '/' === $ruta ? $raiz : substr( $raiz, 0, -strlen( untrailingslashit( $ruta ) ) );
+
+		wp_cache_setting( 'wp_cache_mod_rewrite', 1 );
+		wp_cache_setting( 'cache_compression', 1 );
+		wp_cache_setting( 'super_cache_enabled', 1 );
+		global $update_mod_rewrite_rules_error;
+		$ok = update_mod_rewrite_rules();
+		if ( $ok ) {
+			WP_CLI::log( '✔ WP Super Cache en modo mod_rewrite con gzip (excluye sesión y carrito)' );
+		} else {
+			WP_CLI::warning( 'Reglas de WP Super Cache: ' . $update_mod_rewrite_rules_error );
+		}
+
+		if ( function_exists( 'wp_cache_clear_cache' ) ) {
+			wp_cache_clear_cache();
+		}
+
+		// Reglas para que Apache entregue los .html.gz con su tipo y codificación correctos.
+		// En la terminal, la ruta global de la caché no está disponible y el plugin omite este archivo.
+		$info  = wpsc_get_htaccess_info();
+		$cache = trailingslashit( WP_CONTENT_DIR ) . 'cache/';
+		wp_mkdir_p( $cache );
+		if ( ! empty( $info['gziprules'] ) && insert_with_markers( $cache . '.htaccess', 'supercache', explode( "\n", $info['gziprules'] ) ) ) {
+			WP_CLI::log( '✔ Tipos y codificación de los archivos comprimidos (wp-content/cache/.htaccess)' );
+		}
+		WP_CLI::success( 'Optimización aplicada. La caché se regenera con las siguientes visitas.' );
+	}
+
+	/**
 	 * Ejecuta un chequeo de disponibilidad real.
 	 *
 	 * @when after_wp_load
@@ -205,7 +285,7 @@ class AH_CLI {
 				array(
 					'title'            => 'Envío estándar gratis',
 					'requires'         => 'either',
-					'min_amount'       => '999',
+					'min_amount'       => '299',
 					'ignore_discounts' => 'no',
 				),
 			),
@@ -223,7 +303,7 @@ class AH_CLI {
 			$opcion    = 'woocommerce_' . $tipo . '_' . $instancia . '_settings';
 			update_option( $opcion, array_merge( (array) get_option( $opcion, array() ), $ajustes ) );
 		}
-		WP_CLI::log( '✔ Envíos: estándar $120, express $220, gratis desde $999, recoger en taller' );
+		WP_CLI::log( '✔ Envíos: estándar $120, express $220, gratis desde $299, recoger en taller' );
 	}
 
 	/**
@@ -354,8 +434,9 @@ class AH_CLI {
 	 *
 	 * @param array             $productos  Definición.
 	 * @param array<string,int> $categorias Categorías.
+	 * @param bool              $conservar_existencias Si el producto ya existe, no cambia sus existencias.
 	 */
-	private function productos( array $productos, array $categorias ) {
+	private function productos( array $productos, array $categorias, $conservar_existencias = false ) {
 		$creados = 0;
 		foreach ( $productos as $orden => $p ) {
 			list( $sku, $nombre, $slug, $categoria, $precio, $oferta, $stock, $destacado, $imagenes, $corta, $larga, $materiales, $origen, $medidas, $clave ) = $p;
@@ -372,7 +453,9 @@ class AH_CLI {
 			$producto->set_regular_price( (string) $precio );
 			$producto->set_sale_price( $oferta ? (string) $oferta : '' );
 			$producto->set_manage_stock( true );
-			$producto->set_stock_quantity( $stock );
+			if ( ! ( $id && $conservar_existencias ) ) {
+				$producto->set_stock_quantity( $stock );
+			}
 			$producto->set_low_stock_amount( 3 );
 			$producto->set_backorders( 'no' );
 			$producto->set_short_description( $corta );

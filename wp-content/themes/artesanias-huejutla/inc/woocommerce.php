@@ -201,3 +201,52 @@ add_filter(
 		return $campos;
 	}
 );
+
+/*
+ * ---------- Ficha de producto: galería y resumen en su propio contenedor ----------
+ * La galería es "sticky"; si su contenedor fuera todo div.product (que incluye pestañas,
+ * valoraciones y relacionados), al bajar quedaría encima de ellos. Así solo acompaña al resumen.
+ */
+add_action(
+	'woocommerce_before_single_product_summary',
+	static function () {
+		echo '<div class="ah-producto-principal">';
+	},
+	1
+);
+add_action(
+	'woocommerce_after_single_product_summary',
+	static function () {
+		echo '</div>';
+	},
+	1
+);
+
+/*
+ * ---------- Cerrar sesión desde la tienda ----------
+ * wc_logout_url() usa wp-login.php; si su clave (nonce) caducó —pestaña antigua o página
+ * guardada por el navegador— WordPress muestra una pantalla gris sin el diseño del sitio.
+ * Fuera del panel se usa el punto de salida de WooCommerce: con clave válida cierra la sesión
+ * y, si caducó, vuelve a Mi cuenta con el aviso "¿Seguro que quieres salir? Confirmar y salir".
+ */
+add_filter(
+	'logout_url',
+	static function ( $url ) {
+		if ( is_admin() || ! function_exists( 'wc_get_account_endpoint_url' ) || ! get_option( 'woocommerce_logout_endpoint' ) ) {
+			return $url;
+		}
+		return wp_nonce_url( wc_get_account_endpoint_url( 'customer-logout' ), 'customer-logout' );
+	}
+);
+
+/* ---------- Paginación de la tienda: "← Anterior" / "Siguiente →" ---------- */
+add_filter(
+	'woocommerce_pagination_args',
+	static function ( $args ) {
+		$args['prev_text'] = ah_tema_texto_paginacion( 'anterior' );
+		$args['next_text'] = ah_tema_texto_paginacion( 'siguiente' );
+		$args['end_size']  = 1;
+		$args['mid_size']  = 1;
+		return $args;
+	}
+);
