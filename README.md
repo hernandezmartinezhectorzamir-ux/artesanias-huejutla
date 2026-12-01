@@ -124,6 +124,7 @@ artesanias-huejutla-wp/
 |---|---|---|
 | WooCommerce | Tienda, carrito, checkout, pedidos, inventario, envíos, pagos, cupones | wordpress.org |
 | Rank Math SEO | Títulos y descripciones, Schema.org, Open Graph, sitemap XML, SEO de imágenes, migas de pan | wordpress.org |
+| WP Super Cache | Caché de página (modo Simple en InfinityFree) con exclusiones de carrito, pago y cuenta | wordpress.org |
 | **Artesanías Huejutla – Gestión TI** | Desarrollo propio (este repositorio) | — |
 
 **Medios de pago:** solo **transferencia (SPEI)** y **pago contra entrega**, que no procesan dinero ni piden datos de tarjeta. Es una decisión deliberada mientras el sitio se comparte para evaluación: nadie puede capturar una tarjeta. Para cobrar con tarjeta se instalan los plugins oficiales de Mercado Pago o PayPal Payments y se configuran primero con credenciales de prueba (sandbox); el tema ya está preparado para mostrarlos.
