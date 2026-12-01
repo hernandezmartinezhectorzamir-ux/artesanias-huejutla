@@ -44,6 +44,7 @@ Además hay 21 productos complementarios (AH-007 a AH-027, de $59 a $549; 15 de 
 | Clientes | WooCommerce → Clientes |
 | Envíos | WooCommerce → Ajustes → Envío → zona **México**: estándar $120 (3–7 días), express $220 (1–3 días), **gratis desde $299**, recoger en taller (sin costo) |
 | Pagos | WooCommerce → Ajustes → Pagos |
+| Cuentas de prueba (una por persona y dispositivo) | Gestión TI → Cuentas de prueba |
 
 ### 1.4 Métodos de pago
 
@@ -51,7 +52,7 @@ Además hay 21 productos complementarios (AH-007 a AH-027, de $59 a $549; 15 de 
 |---|---|---|
 | Transferencia bancaria (SPEI) | Activo | No procesa dinero. **Pendiente:** capturar los datos bancarios reales del negocio. |
 | Pago contra entrega | Activo | No procesa dinero. |
-| Tarjeta (Mercado Pago / Stripe / PayPal) | **Preparado, sin activar** | Instalar el plugin oficial y capturar las llaves **reales** del negocio. Primero en modo *sandbox* y después en producción. No se usaron credenciales ficticias. |
+| Tarjeta (Mercado Pago / Stripe / PayPal) | **No activado, por decisión del equipo** | El sitio se comparte con compañeros y docentes y no debe pedir datos de tarjeta; al finalizar la compra se indica que no se solicitan. Para activarlo en un negocio real: instalar el plugin oficial, capturar las llaves **reales** del negocio, probar en modo *sandbox* y después pasar a producción. No se usaron credenciales ficticias. |
 
 En entornos que no son de producción, el checkout muestra un aviso de que no se procesan cobros (`AH_Tienda::aviso_pago_demo`).
 
@@ -89,6 +90,8 @@ Los productos relacionados se guardan en el campo `_ah_productos_relacionados` d
 
 Sin un ID válido **no se inserta ningún código de Google** y el tablero indica "Pendiente".
 
+**Estado (30/11/2026): conectado** en el sitio publicado. Después de guardar el ID hay que pulsar *Borrar caché*, porque las páginas guardadas no llevan el código hasta regenerarse.
+
 ### 3.2 Eventos implementados (`class-ah-analitica.php`)
 
 | Evento | Cuándo se envía | Parámetros |
@@ -118,7 +121,7 @@ Usuarios, sesiones, páginas vistas, tiempo de interacción, fuentes de tráfico
 | 5. Rendimiento | Rendimiento → clics, impresiones, CTR y posición promedio por consulta y página |
 | 6. Vincular con GA4 | GA4 → Administrar → Vínculos de Search Console |
 
-La verificación **no se simuló**: requiere el dominio público.
+La verificación **no se simuló**. **Estado (30/11/2026): verificado** con el método Google Analytics (propiedad *Prefijo de URL*; la opción *Dominio* requiere DNS, que no se controla en un subdominio gratuito) y sitemap enviado. La solicitud de indexación de la página principal se repite al día siguiente porque la propiedad nueva alcanzó su límite diario.
 
 ## 5. Redes sociales y conferencias web — implementado (requisito 2.3)
 

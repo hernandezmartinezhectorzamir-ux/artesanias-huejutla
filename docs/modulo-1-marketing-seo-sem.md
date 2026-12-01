@@ -169,6 +169,8 @@ Estas cifras se calculan con `AH_Calculos::estimar_sem()`, cubierta por pruebas 
 
 La medición se activa al capturar el ID de una propiedad real (ver [módulo 2](modulo-2-gestion-web.md#3-google-analytics-4)).
 
+**Estado (30/11/2026):** propiedad GA4 *Tienda Artesanías Huejutla* creada (zona horaria de México, moneda MXN, flujo web `https://tienda-huejutla.infinityfreeapp.com`) y conectada en *Gestión TI → Ajustes*, sin medir a administradores. Los valores se llenan con al menos 2 semanas de datos reales; no se adelantan cifras.
+
 | Métrica (GA4) | Informe | Periodo 1 | Periodo 2 | Variación |
 |---|---|---|---|---|
 | Usuarios | Adquisición → Descripción general | _pendiente_ | | |
@@ -184,6 +186,8 @@ La medición se activa al capturar el ID de una propiedad real (ver [módulo 2](
 | Tasa de conversión del embudo | Exploración de embudo | _pendiente_ | | |
 
 ## 4. Métricas de Google Search Console (formato por llenar)
+
+**Estado (30/11/2026):** propiedad *Prefijo de URL* verificada con el método Google Analytics; `sitemap_index.xml` enviado; la prueba de URL publicada indica "La URL está disponible para Google", página indexable y **3 videos válidos** (datos estructurados `VideoObject`). Detalle en [despliegue-infinityfree.md](despliegue-infinityfree.md#8-search-console-resultados-del-30112026).
 
 | Métrica | Informe | Periodo 1 | Periodo 2 | Variación |
 |---|---|---|---|---|

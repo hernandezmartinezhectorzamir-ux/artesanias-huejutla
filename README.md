@@ -2,7 +2,9 @@
 
 Tienda en línea de artesanías de Huejutla, Hidalgo, en la Huasteca Hidalguense, construida con **WordPress + WooCommerce + PHP + MySQL**.
 
-Proyecto de la materia **Gestiones Tecnológicas Empresariales**, de la carrera de Ingeniería en Sistemas Computacionales (ISC) del Instituto Tecnológico de Huejutla. Cubre los cuatro módulos de la especificación:
+Proyecto de la materia **Gestiones Tecnológicas Empresariales**, de la carrera de Ingeniería en Sistemas Computacionales (ISC) del Instituto Tecnológico de Huejutla. Cubre los cuatro módulos de la especificación.
+
+**Sitio publicado:** https://tienda-huejutla.infinityfreeapp.com (InfinityFree, desde el 30/11/2026; procedimiento en [docs/despliegue-infinityfree.md](docs/despliegue-infinityfree.md)).
 
 | Módulo | Qué se implementó | Documento |
 |---|---|---|
@@ -146,7 +148,8 @@ artesanias-huejutla-wp/
 - Sitemap dinámico: `/sitemap_index.xml` (productos, categorías, páginas, entradas y servicios). Se actualiza automáticamente.
 - robots.txt virtual que excluye carrito, pago, cuenta, favoritos, búsquedas y administración (ver [módulo 1](docs/modulo-1-marketing-seo-sem.md)).
 - GA4: se captura el ID `G-…` en *Gestión TI → Ajustes* y se envían los eventos `view_item_list`, `view_item`, `add_to_cart`, `view_cart`, `begin_checkout` y `purchase` ([módulo 2](docs/modulo-2-gestion-web.md)).
-- Search Console: verificación por meta etiqueta (campo en Ajustes) o por DNS, y envío del sitemap.
+- Search Console: verificación por meta etiqueta (campo en Ajustes), por DNS o con Google Analytics, y envío del sitemap.
+- **Estado (30/11/2026):** GA4 conectado en el sitio publicado; Search Console verificado (método Google Analytics), sitemap enviado y prueba en vivo correcta (indexable, 3 videos válidos). Las métricas se reportan con datos reales a partir de 2 semanas.
 
 ## 9. GitHub y CI/CD (resumen)
 
@@ -154,12 +157,13 @@ artesanias-huejutla-wp/
 - **CI** (`.github/workflows/ci.yml`): sintaxis PHP (8.1–8.3), validación de archivos y secretos, WPCS, PHPUnit, prueba de humo en WordPress + WooCommerce reales y artefacto de despliegue.
 - **Despliegue** (`despliegue.yml`): `develop` va a *pruebas* automáticamente; `main` va a *producción* con aprobación manual. Antes de cada despliegue se hace un respaldo de la base de datos y del código, se activa el modo mantenimiento, se ejecuta un rsync acotado al tema y al plugin, y después una prueba de humo.
 - **Secrets por entorno:** `SSH_HOST`, `SSH_USER`, `SSH_KEY`, `SSH_KNOWN_HOSTS`, `SSH_PORT` (opcional), `WP_PATH`; variable `SITE_URL`.
+- **Modo FTP (InfinityFree, sin SSH):** secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR`; sube solo el tema y el plugin que cambiaron.
 
 ## 10. Monitoreo, mesa de ayuda e ITIL (resumen)
 
 - **Monitoreo:** *Gestión TI → Monitoreo* muestra disponibilidad, tiempo de respuesta (promedio y p95), errores HTTP, MTTR, errores de PHP y recursos del servidor, todo calculado **con muestras reales**. El endpoint `/wp-json/ah/v1/salud` sirve para monitores externos, y el workflow `monitoreo.yml` corre cada 30 minutos junto con una auditoría Lighthouse semanal.
 - **Mesa de ayuda:** página pública `/mesa-de-ayuda/` y panel *Gestión TI → Mesa de ayuda*. El flujo es Registro → Clasificación → Priorización → Asignación → Diagnóstico → Resolución → Cierre, con SLA por prioridad. Los clientes solo pueden ver sus propios tickets.
-- **Mejora continua:** reportes PDCA en *Gestión TI → Mejora continua*, plantilla en [docs/plantillas/reporte-mejora-continua.md](docs/plantillas/reporte-mejora-continua.md) y primer reporte con datos reales en [docs/mejora-continua/reporte-2026-11.md](docs/mejora-continua/reporte-2026-11.md).
+- **Mejora continua:** reportes PDCA en *Gestión TI → Mejora continua*, plantilla en [docs/plantillas/reporte-mejora-continua.md](docs/plantillas/reporte-mejora-continua.md) y reportes con datos reales en [docs/mejora-continua/reporte-2026-11.md](docs/mejora-continua/reporte-2026-11.md) y [docs/mejora-continua/reporte-2026-11-30.md](docs/mejora-continua/reporte-2026-11-30.md).
 - **Caché:** WP Super Cache sirve las páginas públicas en unos 25 ms (antes, 1.6–1.9 s) y excluye carrito, pago, cuenta, Mis compras y usuarios con sesión ([módulo 3, §5.4](docs/modulo-3-devops.md)).
 
 ## 11. Pruebas
@@ -185,12 +189,12 @@ bash scripts/prueba-humo.sh http://localhost/artesanias-wp
 
 Estos puntos requieren cuentas o servicios reales y **no se simularon**:
 
-1. Dominio y hosting públicos con HTTPS.
-2. Propiedad de GA4 (ID `G-…`) y propiedad de Search Console (verificación y envío del sitemap).
+1. ~~Dominio y hosting públicos con HTTPS~~: **hecho** (InfinityFree, 30/11/2026).
+2. ~~Propiedad de GA4 y propiedad de Search Console~~: **hecho** (30/11/2026). Falta acumular datos para el reporte n.º 3.
 3. (Opcional) Enlaces de las cuentas oficiales de Facebook, Instagram, TikTok, WhatsApp Business y videollamada: la integración está terminada y cada acceso aparece al capturar su enlace en *Gestión TI → Ajustes*.
 4. (Opcional) Pasarela de pago con tarjeta: se retiró a propósito mientras el sitio se comparte para evaluación; activos SPEI y pago contra entrega.
 5. Servidor de correo transaccional (SMTP) para que lleguen las confirmaciones de cuenta, el boletín y las notificaciones de pedidos: crear una cuenta gratuita (por ejemplo Brevo), verificar el remitente, generar una clave SMTP y capturarla en las variables `AH_SMTP_*` del hosting.
-6. Secrets de GitHub para el despliegue y la variable `SITE_URL` para el monitoreo.
+6. Secrets de GitHub para el despliegue (modo FTP) y la variable `SITE_URL` para el monitoreo.
 7. Campaña real en Google Ads (fuera del alcance: la campaña está documentada como simulación).
 
 ## 14. Créditos

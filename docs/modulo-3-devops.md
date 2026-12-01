@@ -18,7 +18,7 @@
                                 │ wp_* + wp_ah_tickets   │
                                 │       + wp_ah_ticket_eventos
                                 └────────────────────────┘
-GitHub (repo) ─▶ Actions: CI ─▶ Despliegue SSH/rsync ─▶ pruebas → producción
+GitHub (repo) ─▶ Actions: CI ─▶ Despliegue FTP (InfinityFree) o SSH/rsync (hosting con SSH)
                  Actions: Monitoreo (cada 30 min) ─▶ /wp-json/ah/v1/salud
 ```
 
@@ -28,8 +28,8 @@ GitHub (repo) ─▶ Actions: CI ─▶ Despliegue SSH/rsync ─▶ pruebas → 
 |---|---|---|---|
 | Local | `http://localhost/artesanias-wp` (XAMPP) | cualquiera | Contenido inicial (`wp ah sembrar`) |
 | CI | Contenedor efímero de GitHub Actions | push / PR | Instalación limpia en cada ejecución |
-| Pruebas (staging) | `https://pruebas.<dominio>` | `develop` | Copia anonimizada o contenido inicial |
-| Producción | `https://www.<dominio>` | `main` | Reales |
+| Publicado (InfinityFree, desde el 30/11/2026) | `https://tienda-huejutla.infinityfreeapp.com` | `develop` y `main` (modo FTP) | Copia de la base local + cuentas de prueba |
+| Pruebas / producción con SSH (opcional) | `https://pruebas.<dominio>` / `https://www.<dominio>` | `develop` / `main` | Para un hosting con SSH |
 
 ### Tecnologías
 
@@ -70,12 +70,16 @@ CI verde en main    ──▶ Environment "produccion"  (requiere aprobación ma
 
 Pasos:
 
-1. Verifica que existan los secretos. **Si faltan, no despliega** (solo emite una advertencia).
+1. Verifica que existan los secretos. **Si faltan, no despliega** (solo emite una advertencia). Con `SSH_*` usa el modo SSH (pasos 2–6); con `FTP_*` usa el **modo FTP** (ver abajo).
 2. **Respaldo previo:** `wp db export` comprimido y `tar` del tema y plugin actuales (conserva 14).
 3. Activa el modo mantenimiento.
 4. `rsync --delete` **acotado** a `wp-content/themes/artesanias-huejutla/` y `wp-content/plugins/ah-gestion-ti/`. No toca `wp-config.php`, `uploads/`, el núcleo ni otros plugins.
 5. Reactiva el plugin (aplica migraciones con `dbDelta`), limpia la caché, regenera los enlaces permanentes y sale de mantenimiento (aunque un paso falle).
 6. Ejecuta la prueba de humo contra la URL del entorno.
+
+### Modo FTP (InfinityFree)
+
+Sin SSH, el workflow sube por FTP **solo** el tema y el plugin (`SamKirkland/FTP-Deploy-Action`, que guarda en el servidor un registro para enviar únicamente lo que cambió). No hay respaldo automático ni modo mantenimiento, y la prueba de humo es informativa porque el hosting responde a programas con una verificación por JavaScript. Secretos: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` y la variable `SITE_URL` (ver [despliegue-infinityfree.md](despliegue-infinityfree.md#9-despliegue-automático-desde-github)). **Estado al 30/11/2026:** publicación inicial hecha por FTP manual; los secretos quedan por capturar en GitHub.
 
 ### Secretos y variables
 
@@ -107,7 +111,7 @@ Las credenciales de base de datos y las *salts* **no** pasan por GitHub: viven e
 |---|---|---|
 | Chequeo interno (WP-Cron cada hora, o "Ejecutar chequeo ahora") | Código HTTP y tiempo de respuesta de inicio, tienda y endpoint de salud | *Gestión TI → Monitoreo* |
 | Endpoint `/wp-json/ah/v1/salud` | Estado de la base de datos, WooCommerce y latencia de la BD; sin datos sensibles; `no-store` | Monitores externos (UptimeRobot, Better Stack) |
-| Workflow `monitoreo.yml` | Cada 30 min: código, tiempo total y TTFB de 4 URL; semanal: **Lighthouse** (rendimiento, accesibilidad, buenas prácticas, SEO) | *Actions* y resumen del job |
+| Workflow `monitoreo.yml` | Cada 30 min: código, tiempo total y TTFB de 4 URL; semanal: **Lighthouse** (rendimiento, accesibilidad, buenas prácticas, SEO). Si el hosting responde con su verificación por JavaScript (InfinityFree), la ruta se marca *No medible* y no cuenta como disponible; Lighthouse usa un navegador real y sí mide | *Actions* y resumen del job |
 | Errores de PHP | Conteo de Fatal, Warning, Notice y Deprecated, y últimas líneas del log | *Gestión TI → Monitoreo* |
 | Servidor y aplicación | Versión de PHP, memoria, versiones de WP/WC, tamaño de la BD, disco libre, caché de objetos, plugins con actualización, próximo cron | *Gestión TI → Monitoreo* |
 | PageSpeed Insights | Core Web Vitals (botón directo) | Externo |
@@ -199,3 +203,15 @@ Restauración probada sugerida: una vez al mes, restaurar el respaldo en el ento
 
 - La MariaDB 10.4 de XAMPP no arrancaba (aserción de InnoDB en E/S asíncrona). Se inició con `--innodb-use-native-aio=0`, sin modificar `my.ini`. Para iniciarla desde el panel de XAMPP, agrega `innodb_use_native_aio = 0` en `[mysqld]`.
 - La tabla del sistema `mysql.db` estaba dañada e impedía arrancar MySQL. El 17/11/2026 se respaldó y se reparó con `aria_chk -r`. Se restauró el permiso de `pma` sobre `phpmyadmin`; Joomla y Magento usan `root`, así que no se vieron afectados. El WordPress local sigue usando `root`; en producción debe usarse un usuario dedicado.
+
+## 9. Hallazgos de la publicación (30/11/2026)
+
+| Hallazgo | Causa | Corrección |
+|---|---|---|
+| Softaculous no instaló WordPress (2 intentos) | El instalador se quedó en 3–4 % y perdió la conexión | Se subió la instalación local completa por FTP ([despliegue-infinityfree.md](despliegue-infinityfree.md#3-wordpress-por-qué-no-softaculous)) |
+| "Error crítico" al abrir el sitio | ≈ 1 100 archivos de WooCommerce (`vendor`) aún sin subir | Pasada de verificación `synchronize -criteria=size`; el registro de errores quedó vacío |
+| Subida lenta | ≈ 1 archivo/s por conexión FTP | 6 conexiones paralelas por carpeta: ≈ 1 h para 10 800 archivos |
+| Monitoreo engañoso desde GitHub | La verificación por JavaScript del hosting responde 200 | `monitoreo.yml` la detecta (`aes.js`) y la reporta como *No medible* |
+| Páginas que el navegador **descargaba** en lugar de mostrar (local, modo Experto de WP Super Cache) | Al borrar la caché, WP Super Cache elimina `wp-content/cache/.htaccess`, y Apache entrega los `.html.gz` como `application/x-gzip` | `AH_Rendimiento::asegurar_htaccess_cache()` vuelve a crear el archivo si falta (en `init` y en `wp_cache_cleared`). El hosting usa el modo Simple, que no depende de ese archivo |
+| Estilos viejos después de subir CSS | Las páginas en caché apuntan a la versión anterior del archivo | Pulsar *Borrar caché* después de cada despliegue |
+| Diseño desbordado en celulares de 360 px | Rejilla sin `minmax(0, 1fr)` en *Pedido recibido*; campo de búsqueda sin `min-width: 0`; regla de celular que encogía el botón de favoritos | Corregido y verificado en 13 páginas a 360 px: ninguna permite desplazamiento horizontal |
