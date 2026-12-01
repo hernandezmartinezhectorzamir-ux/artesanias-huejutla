@@ -81,6 +81,19 @@ Además, las páginas privadas emiten `<meta name="robots" content="noindex, fol
 - **Videos del proceso artesanal (implementados):** tres clips de 10 s (*Tejido de palma a mano*, *Bordado de flores a mano* y *Artesanías listas para ti*) con nombres de archivo descriptivos, miniaturas WebP con texto alternativo y descripciones. Se muestran en la portada (sección *Así nace cada pieza*, con capítulos que avanzan solos), en *Historia de los artesanos* (`[ah_videos_proceso]`) y en *Nosotros*. Cada página publica un `VideoObject` por video, sin duplicados. Los videos se generaron con inteligencia artificial y así se indica en el sitio y en sus datos.
 - **Administración:** un video entra al proceso con el campo personalizado `_ah_video_proceso` (orden 1, 2, 3…) y su miniatura con `_ah_poster_id`. Los archivos viven en `wp-content/uploads`, que no se sube al repositorio. Para producción se recomienda subirlos también a YouTube y usar `[ah_video url="https://youtu.be/…"]`.
 
+### 1.6 Contenido para búsquedas concretas (01/12/2026)
+
+*Gestión TI → Contenido SEO → Aplicar contenido SEO* (o `wp ah sembrar`) aplica, sin duplicar:
+
+| Qué | Detalle |
+|---|---|
+| 3 artículos nuevos | *¿Dónde comprar canastas de palma de Huejutla?* (canastas de palma Huejutla), *Bordado tenango: cómo reconocer uno hecho a mano* (bordado tenango) y *Regalos artesanales mexicanos: ideas hechas a mano* (regalos artesanales mexicanos), con enlaces internos a productos y categorías |
+| Preguntas por categoría | 2–3 preguntas propias en cada una de las 6 categorías, con datos estructurados `FAQPage`, solo en la primera página del listado |
+| Títulos y descripciones | Categorías con títulos de ≤ 60 caracteres (se corrigió la concordancia: "Canastas artesanales hechos" → "Canastas artesanales de palma") y descripciones de 140–155. Productos: título ≤ 60 y descripción de 120–160; antes, 11 de 27 quedaban fuera de rango |
+| Preguntas frecuentes | Respuestas actualizadas: pagos (SPEI y contra entrega, sin tarjeta) y seguimiento en *Mis compras* |
+
+Google limita desde 2023 los resultados enriquecidos de preguntas frecuentes a sitios de gobierno y salud, así que es poco probable que aparezcan como desplegables en el buscador. Aun así, el texto de las preguntas ayuda a responder búsquedas concretas.
+
 ## 2. Campaña SEM (simulación)
 
 > **Simulación documentada.** No se creó ninguna cuenta ni se activó ninguna campaña en Google Ads, y no se generaron gastos. La misma información está disponible de forma interactiva en *Gestión TI → Campaña SEM*, donde los supuestos se pueden editar.

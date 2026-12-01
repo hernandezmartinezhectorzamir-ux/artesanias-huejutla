@@ -115,7 +115,7 @@ final class AH_Mesa_Ayuda_Publica {
 	public static function estilos() {
 		wp_register_style( 'ah-gti-publico', AH_GTI_URL . 'assets/css/publico.css', array(), ah_gti_version_archivo( 'assets/css/publico.css' ) );
 		global $post;
-		if ( is_account_page() || ( $post && ( has_shortcode( $post->post_content, 'ah_mesa_ayuda' ) || has_shortcode( $post->post_content, 'ah_formulario_contacto' ) || has_shortcode( $post->post_content, 'ah_catalogo_servicios' ) ) ) || is_post_type_archive( AH_Servicios::TIPO ) ) {
+		if ( is_account_page() || ( $post && ( has_shortcode( $post->post_content, 'ah_mesa_ayuda' ) || has_shortcode( $post->post_content, 'ah_formulario_contacto' ) || has_shortcode( $post->post_content, 'ah_catalogo_servicios' ) || has_shortcode( $post->post_content, 'ah_faq' ) ) ) || is_post_type_archive( AH_Servicios::TIPO ) || ( function_exists( 'is_product_category' ) && is_product_category() ) ) {
 			wp_enqueue_style( 'ah-gti-publico' );
 		}
 	}

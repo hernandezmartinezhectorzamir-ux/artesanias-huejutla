@@ -62,9 +62,18 @@
 .ah-servicio__datos dd { display: inline; margin: 0; }
 .ah-servicio .ah-boton { margin-top: auto; align-self: flex-start; }
 .ah-faq { display: grid; gap: .8rem; }
-.ah-faq__item { background: #fff; border: 1px solid var(--borde, #e3d7c4); border-radius: 14px; padding: 0 1.2rem; }
-.ah-faq__item summary { cursor: pointer; padding: 1rem 0; font-weight: 700; }
-.ah-faq__item[open] { border-color: var(--terracota, #b5532f); }
+.ah-faq__item { background: #fff; border: 1px solid var(--borde, #e3d7c4); border-radius: 16px; padding: 0 1.2rem; transition: border-color .2s ease, box-shadow .2s ease; }
+.ah-faq__item summary { position: relative; list-style: none; cursor: pointer; padding: 1.05rem 2.4rem 1.05rem 0; font-weight: 700; color: var(--marron, #3f2b21); }
+.ah-faq__item summary::-webkit-details-marker { display: none; }
+/* Signo + que gira a × al abrir. */
+.ah-faq__item summary::after { content: "+"; position: absolute; right: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; display: grid; place-items: center; background: var(--terracota-claro, #f6e1d6); color: var(--terracota, #b5532f); font-size: 1.15rem; font-weight: 700; line-height: 1; transition: transform .25s ease; }
+.ah-faq__item[open] summary::after { transform: rotate(45deg); }
+.ah-faq__item p { margin: 0 0 1.1rem; color: var(--gris, #5b4e45); line-height: 1.6; }
+.ah-faq__item[open] { border-color: var(--terracota, #b5532f); box-shadow: 0 10px 24px -18px rgba(63, 43, 33, .45); }
+.ah-faq__item summary:focus-visible { outline: 2px solid var(--terracota, #b5532f); outline-offset: 4px; border-radius: 6px; }
+.ah-faq-categoria { margin: 3rem 0 1rem; max-width: 820px; }
+.ah-faq-categoria h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0 0 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .ah-faq__item, .ah-faq__item summary::after { transition: none; } }
 .ah-video { margin: 1.5rem 0; }
 .ah-video iframe, .ah-video video { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 14px; }
 .ah-toast { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 999; display: flex; gap: .8rem; align-items: center; max-width: min(380px, calc(100vw - 2.4rem)); padding: .9rem 1.1rem; border-radius: 14px; background: #2a1d16; color: #f7f1e6; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); transform: translateY(20px); opacity: 0; visibility: hidden; transition: all .3s; }

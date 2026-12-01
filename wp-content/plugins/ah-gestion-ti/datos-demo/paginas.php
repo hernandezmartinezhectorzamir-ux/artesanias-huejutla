@@ -68,9 +68,9 @@ return array(
 [ah_faq]
 ¿Las artesanías son realmente hechas a mano? || Sí. Todas las piezas son elaboradas a mano por artesanos de Huejutla y sus comunidades; por eso cada una puede tener pequeñas variaciones que la hacen única.
 ¿Hacen envíos a todo México? || Sí. El envío estándar tarda de 3 a 7 días hábiles y es gratis en compras desde $299 MXN. También hay envío express y la opción de recoger en el taller en Huejutla.
-¿Qué formas de pago aceptan? || Por ahora transferencia bancaria y pago contra entrega. Las pasarelas de pago con tarjeta se habilitarán al concluir su configuración segura.
+¿Qué formas de pago aceptan? || Transferencia bancaria (SPEI) y pago contra entrega. El sitio no pide datos de tarjeta.
 ¿Puedo cambiar o devolver una pieza? || Sí, dentro de los 15 días naturales posteriores a la entrega si la pieza llega dañada o no corresponde a tu pedido. Consulta la política de envíos y devoluciones.
-¿Cómo doy seguimiento a mi pedido? || Desde Mi cuenta → Pedidos. Si tienes un problema, crea un ticket en la mesa de ayuda y recibirás un número de seguimiento.
+¿Cómo doy seguimiento a mi pedido? || Desde Mi cuenta → Mis compras verás cada etapa: compra confirmada, en preparación, en camino y entregado. Si compraste sin cuenta, usa Rastrear pedido con tu número de pedido y tu correo.
 ¿Venden al mayoreo o hacen pedidos personalizados? || Sí. Escríbenos desde Contacto indicando cantidades y fechas.
 ¿Cómo cuido mis piezas de palma? || Mantenlas en un lugar seco y ventilado, límpialas con un paño seco y evita mojarlas. Si se humedecen, déjalas secar a la sombra.
 [/ah_faq]',
@@ -303,6 +303,79 @@ return array(
 			'Cómo identificar una artesanía hecha a mano auténtica',
 			'Guía para reconocer artesanías mexicanas hechas a mano: irregularidades, materiales naturales, reverso del bordado, origen y precio justo.',
 			'artesanía hecha a mano',
+		),
+		array(
+			'¿Dónde comprar canastas de palma de Huejutla?',
+			'donde-comprar-canastas-de-palma-de-huejutla',
+			'Guías',
+			'canasta-de-palma-tejida-producto.webp',
+			'Dónde encontrar canastas de palma tejidas a mano en Huejutla y en línea, qué revisar antes de comprar y cómo elegir la adecuada para tu casa.',
+			'<p>Las canastas de palma de Huejutla se tejen a mano con palma natural de la Huasteca Hidalguense. Si buscas una auténtica, tienes dos caminos: comprarla en la región o pedirla en línea directamente a quien la vende.</p>
+<h2>En Huejutla: el tianguis y los puestos de artesanías</h2>
+<p>En Huejutla de Reyes el tianguis reúne cada semana a familias de las comunidades cercanas que llegan a vender sus piezas. Comprar ahí te permite ver de cerca el tejido, tocar la palma y conversar con quien la elaboró.</p>
+<h2>En línea: envío a todo México</h2>
+<p>Si no estás en la Huasteca, puedes pedirla en nuestra <a href="{{categoria:canastas-artesanales}}">tienda de canastas artesanales</a>. Cada ficha indica materiales, lugar de elaboración y medidas, y el envío estándar es gratis en compras desde $299.</p>
+<h2>Qué revisar antes de comprar</h2>
+<ul>
+<li><strong>Medidas:</strong> revisa el alto, el ancho y el diámetro en la pestaña de materiales y medidas; al ser tejidas a mano pueden variar ligeramente.</li>
+<li><strong>Material:</strong> la palma natural tiene tonos que van del crema al dorado y un olor vegetal característico.</li>
+<li><strong>Acabados:</strong> los bordes deben estar bien rematados y las asas firmes.</li>
+<li><strong>Origen:</strong> una tienda de artesanías debe poder decirte dónde y cómo se hizo la pieza.</li>
+</ul>
+<h2>¿Qué canasta elegir?</h2>
+<p>Depende del uso. Para fruta en la mesa, la <a href="{{producto:canasta-frutero-grande}}">canasta frutero grande</a>; para guardar ropa o mantas, la <a href="{{producto:canasta-para-ropa-con-tapa}}">canasta para ropa con tapa</a>; para el mercado, la <a href="{{producto:canasta-de-palma-tejida}}">canasta de palma tejida</a> con asas trenzadas; y para un detalle de color, la <a href="{{producto:canasta-pequena-multicolor}}">canasta pequeña multicolor</a>.</p>
+<h2>Cómo cuidarla</h2>
+<p>Guárdala en un lugar seco y ventilado y límpiala con un paño seco. La humedad deforma la palma: si se moja, déjala secar a la sombra. Si quieres saber cómo se teje, lee <a href="{{entrada:proceso-de-elaboracion-de-las-canastas-de-palma}}">el proceso de elaboración de las canastas de palma</a>.</p>',
+			array( 'canasta-de-palma-tejida', 'canasta-frutero-grande', 'canasta-para-ropa-con-tapa' ),
+			'Dónde comprar canastas de palma de Huejutla',
+			'Dónde comprar canastas de palma tejidas a mano de Huejutla, en la región o en línea con envío a todo México, y qué revisar antes de elegir una.',
+			'canastas de palma Huejutla',
+		),
+		array(
+			'Bordado tenango: cómo reconocer uno hecho a mano',
+			'bordado-tenango-como-reconocer-uno-hecho-a-mano',
+			'Guías',
+			'rebozo-tenango-bordado-producto.webp',
+			'Qué es el bordado tenango, de dónde viene y cómo distinguir una pieza bordada a mano, como un rebozo o un mantel, de una impresión o un bordado industrial.',
+			'<p>El bordado tenango es uno de los estilos más reconocidos de Hidalgo: flores, aves y animales en colores vivos que cubren casi toda la tela. Por su popularidad hoy abundan imitaciones impresas o hechas a máquina. Estas claves te ayudan a reconocer una pieza bordada a mano.</p>
+<h2>¿Qué es el bordado tenango?</h2>
+<p>Su nombre viene de Tenango de Doria, en la Sierra Otomí-Tepehua de Hidalgo, donde las comunidades otomíes lo desarrollaron. Se reconoce por sus figuras de la naturaleza, sus colores intensos y el relleno cerrado de cada figura. Hoy su estilo inspira bordados en distintas regiones del estado.</p>
+<h2>1. Mira el reverso</h2>
+<p>En un bordado a mano el reverso muestra los hilos, cambios de color y pequeños nudos del trabajo. Una impresión no tiene reverso bordado, y muchos bordados industriales llevan una malla o pegamento detrás.</p>
+<h2>2. Busca pequeñas diferencias</h2>
+<p>Si una misma flor se repite varias veces, en una pieza hecha a mano cada repetición tendrá ligeras diferencias de forma o de tensión del hilo. La repetición perfecta suele indicar una máquina.</p>
+<h2>3. Toca la tela</h2>
+<p>El hilo bordado a mano se siente en relieve sobre la manta. Si al pasar los dedos la superficie es completamente lisa, probablemente es un estampado.</p>
+<h2>4. Considera el tiempo de trabajo</h2>
+<p>Una pieza grande, como un rebozo o un mantel, puede llevar semanas de bordado. Un precio muy bajo para una pieza muy grande suele indicar producción industrial.</p>
+<h2>Cómo cuidar una pieza bordada</h2>
+<p>Lávala a mano con agua fría y jabón neutro, sin tallar el bordado, sécala a la sombra y plánchala por el revés. Conoce nuestro <a href="{{producto:rebozo-tenango-bordado}}">rebozo tenango bordado</a> y la colección de <a href="{{categoria:textiles-bordados}}">textiles bordados a mano</a>. Para otros materiales, lee <a href="{{entrada:como-identificar-una-artesania-hecha-a-mano}}">cómo identificar una artesanía hecha a mano</a>.</p>',
+			array( 'rebozo-tenango-bordado', 'camino-de-mesa-bordado', 'funda-de-cojin-bordada' ),
+			'Bordado tenango: cómo reconocer uno hecho a mano',
+			'Qué es el bordado tenango de Hidalgo y cómo distinguir un rebozo o mantel bordado a mano de una impresión: reverso, relieve, diferencias y cuidados.',
+			'bordado tenango',
+		),
+		array(
+			'Regalos artesanales mexicanos: ideas hechas a mano',
+			'regalos-artesanales-mexicanos-ideas-hechas-a-mano',
+			'Comercio justo',
+			'caja-de-regalo-huasteca-producto.webp',
+			'Ideas de regalos artesanales mexicanos hechos a mano en la Huasteca para cada persona: la cocina, la casa, los accesorios y los detalles pequeños.',
+			'<p>Un regalo artesanal lleva el tiempo y la historia de quien lo hizo. Estas ideas, todas tejidas o bordadas a mano en Huejutla, sirven para la Navidad, un cumpleaños o un agradecimiento.</p>
+<h2>Para quien disfruta la cocina</h2>
+<p>Un <a href="{{producto:tortillero-de-palma-tejida}}">tortillero de palma tejida</a> o una <a href="{{producto:panera-de-palma-con-asas}}">panera de palma con asas</a> se usan todos los días. Combínalos con unas <a href="{{producto:servilletas-bordadas-juego-de-4}}">servilletas bordadas</a>.</p>
+<h2>Para la casa</h2>
+<p>Un <a href="{{producto:camino-de-mesa-bordado}}">camino de mesa bordado</a>, una <a href="{{producto:funda-de-cojin-bordada}}">funda de cojín bordada</a> o un <a href="{{producto:movil-decorativo-de-aves-de-palma}}">móvil decorativo de aves de palma</a> llevan el color de la Huasteca a cualquier espacio.</p>
+<h2>Para quien cuida su estilo</h2>
+<p>Los <a href="{{producto:aretes-de-palma-tejida}}">aretes de palma tejida</a>, el <a href="{{producto:collar-de-semillas-naturales}}">collar de semillas naturales</a> o el <a href="{{producto:morral-bordado-huasteco}}">morral bordado huasteco</a> son piezas para usar a diario.</p>
+<h2>Detalles pequeños con mucho significado</h2>
+<p>Para un intercambio o un recuerdo, el <a href="{{producto:kit-recuerdo-de-huejutla}}">kit recuerdo de Huejutla</a> o el <a href="{{producto:monedero-de-palma-bordado}}">monedero de palma bordado</a>. Si quieres dar varias piezas juntas, la <a href="{{producto:caja-de-regalo-huasteca}}">caja de regalo huasteca</a> está tejida en palma.</p>
+<h2>Envíalo directo a quien lo recibe</h2>
+<p>Al finalizar la compra puedes escribir la dirección de la persona que recibirá el regalo. El envío estándar tarda de 3 a 7 días hábiles y es gratis desde $299; si tienes prisa, elige el envío express. Explora todos los <a href="{{categoria:regalos-mexicanos}}">regalos mexicanos hechos a mano</a>.</p>',
+			array( 'caja-de-regalo-huasteca', 'kit-recuerdo-de-huejutla', 'tortillero-de-palma-tejida' ),
+			'Regalos artesanales mexicanos hechos a mano',
+			'Ideas de regalos artesanales mexicanos hechos a mano en Huejutla: cocina, casa, accesorios y detalles, con envío a todo México y gratis desde $299.',
+			'regalos artesanales mexicanos',
 		),
 	),
 );
