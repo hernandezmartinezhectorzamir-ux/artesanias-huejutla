@@ -90,6 +90,7 @@ A partir de `config/wp-config-infinityfree.example.php`:
 | Reglas de rendimiento | Automático | El plugin escribe el bloque *AH Rendimiento* en `.htaccess` la primera vez que entra un administrador |
 | Cuentas de prueba | *Gestión TI → Cuentas de prueba* | 10 cuentas `prueba01`…`prueba10`, una por persona y ligada a un dispositivo (ver módulo 2, sección 7) |
 | Google Analytics 4 | *Gestión TI → Ajustes* | ID de medición de la propiedad real, con "No medir a administradores" |
+| Ícono del sitio | Automático (tema) + `favicon.ico` en `htdocs/` | El tema publica el ícono con el rombo del logotipo; `assets/img/icono/favicon.ico` se copia a la raíz del sitio para que los buscadores no muestren el logotipo de WordPress |
 | Search Console | search.google.com/search-console | Propiedad **Prefijo de URL**, verificada con el método **Google Analytics** (la opción *Dominio* necesita DNS, que no se controla en un subdominio gratuito) |
 
 **Después de cada cambio de CSS o de plantillas: "Borrar caché"** en la barra superior del panel. Si no, las páginas guardadas siguen apuntando a la versión anterior de los estilos.
