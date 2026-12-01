@@ -75,7 +75,7 @@
 .ah-fav:hover { transform: scale(1.1); color: var(--terracota); }
 .ah-fav.activo { color: var(--terracota); }
 .ah-fav.activo svg { fill: currentColor; animation: ah-latido .45s ease; }
-.ah-fav--texto { position: static; width: auto; height: auto; min-height: 50px; padding: .6rem 1.2rem; border-radius: 999px; border: 1.5px solid var(--marron); background: transparent; box-shadow: none; display: inline-flex; gap: .5rem; font-weight: 700; }
+.ah-fav--texto { position: static; width: auto; height: auto; min-height: 50px; padding: .6rem 1.2rem; white-space: nowrap; align-items: center; color: var(--marron); transition: background-color .2s ease, border-color .2s ease, color .2s ease; border-radius: 999px; border: 1.5px solid var(--marron); background: transparent; box-shadow: none; display: inline-flex; gap: .5rem; font-weight: 700; }
 .ah-fav--texto.activo { border-color: var(--terracota); background: var(--terracota-claro); }
 .ah-fav--texto:hover { transform: none; }
 @keyframes ah-latido { 40% { transform: scale(1.35); } 70% { transform: scale(.9); } }
@@ -141,26 +141,63 @@
 .woocommerce table.shop_attributes th, .woocommerce table.shop_attributes td { padding: .9rem 1.1rem; border-bottom: 1px solid var(--borde); font-style: normal; }
 .woocommerce table.shop_attributes th { width: 220px; color: var(--marron); background: var(--crema); }
 .woocommerce table.shop_attributes td p { margin: 0; }
-/* Datos de la pieza como tarjetas (plantilla single-product/product-attributes.php). */
+/* Datos de la pieza como "etiqueta artesanal" (plantilla single-product/product-attributes.php):
+   borde de puntada, íconos en rombo (como el logotipo), separadores de hilo y entrada escalonada. */
 .woocommerce .ah-datos-pieza {
-	display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
-	margin: 1.2rem 0 0; padding: 0; border: 0; background: none;
+	position: relative; isolation: isolate;
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0;
+	margin: 1.2rem 0 0; padding: 1.6rem 1.2rem; border: 0; border-radius: 28px;
+	background: var(--blanco);
+	box-shadow: 0 1px 2px rgba(63, 43, 33, .06), 0 18px 40px -26px rgba(63, 43, 33, .45);
+	overflow: hidden;
+}
+/* Puntada: borde discontinuo interior, como la costura de una etiqueta. */
+.woocommerce .ah-datos-pieza::before {
+	content: ""; position: absolute; inset: 9px; z-index: -1; pointer-events: none;
+	border: 2px dashed var(--borde); border-radius: 21px;
 }
 .ah-datos-pieza__item {
-	display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .9rem; row-gap: .2rem; align-items: center; align-content: center;
-	padding: 1.1rem 1.2rem; border-radius: var(--radio-l); background: var(--blanco);
-	box-shadow: 0 1px 2px rgba(63, 43, 33, .05), 0 10px 26px -18px rgba(63, 43, 33, .35);
-	transition: transform .2s ease, box-shadow .2s ease;
+	position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: .25rem;
+	align-items: center; align-content: center; padding: .9rem 1.1rem;
+	animation: ah-pieza-entra .55s cubic-bezier(.2, .8, .2, 1) both;
 }
-.ah-datos-pieza__item:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(63, 43, 33, .05), 0 16px 32px -18px rgba(63, 43, 33, .45); }
+.ah-datos-pieza__item:nth-child(2) { animation-delay: .09s; }
+.ah-datos-pieza__item:nth-child(3) { animation-delay: .18s; }
+.ah-datos-pieza__item:nth-child(4) { animation-delay: .27s; }
+/* Hilo entre datos: vertical en pantallas anchas. */
+.ah-datos-pieza__item + .ah-datos-pieza__item::before {
+	content: ""; position: absolute; left: 0; top: 18%; bottom: 18%;
+	border-left: 2px dotted var(--beige);
+}
 .ah-datos-pieza__icono {
-	grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px;
-	border-radius: 50%; background: var(--terracota-claro); color: var(--terracota);
+	grid-row: 1 / span 2; position: relative; display: grid; place-items: center; width: 50px; height: 50px; margin: 4px;
+	color: var(--terracota);
 }
-.woocommerce .ah-datos-pieza__etiqueta { margin: 0; padding: 0; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--terracota-oscuro); }
-.woocommerce .ah-datos-pieza__valor { margin: 0; padding: 0; font-size: 1rem; line-height: 1.45; color: var(--marron); }
+.ah-datos-pieza__icono::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 13px;
+	background: var(--terracota-claro); box-shadow: inset 0 0 0 2px var(--blanco), 0 0 0 1.5px var(--terracota-claro);
+	transform: rotate(45deg); transition: transform .45s cubic-bezier(.2, .8, .2, 1), background-color .3s ease;
+	animation: ah-rombo-gira .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: inherit;
+}
+.ah-datos-pieza__icono svg { transition: transform .35s ease; }
+.ah-datos-pieza__item:hover .ah-datos-pieza__icono::before { transform: rotate(135deg); background: #f3d2c2; }
+.ah-datos-pieza__item:hover .ah-datos-pieza__icono svg { animation: ah-icono-brinco .5s ease; }
+.woocommerce .ah-datos-pieza__etiqueta { margin: 0; padding: 0; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--terracota-oscuro); }
+.woocommerce .ah-datos-pieza__valor { margin: 0; padding: 0; font-family: var(--f-titulo); font-size: 1.08rem; line-height: 1.4; color: var(--marron); }
 .woocommerce .ah-datos-pieza__valor p { margin: 0; }
-@media (prefers-reduced-motion: reduce) { .ah-datos-pieza__item { transition: none; } .ah-datos-pieza__item:hover { transform: none; } }
+@keyframes ah-pieza-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ah-rombo-gira { from { transform: rotate(-45deg) scale(.6); opacity: 0; } to { transform: rotate(45deg) scale(1); opacity: 1; } }
+@keyframes ah-icono-brinco { 0%, 100% { transform: none; } 40% { transform: translateY(-3px) rotate(-8deg); } 70% { transform: translateY(0) rotate(6deg); } }
+@media (max-width: 640px) {
+	.woocommerce .ah-datos-pieza { grid-template-columns: minmax(0, 1fr); padding: 1.1rem .8rem; }
+	/* Hilo horizontal entre datos en celular. */
+	.ah-datos-pieza__item + .ah-datos-pieza__item::before { left: 1.1rem; right: 1.1rem; top: 0; bottom: auto; border-left: 0; border-top: 2px dotted var(--beige); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ah-datos-pieza__item, .ah-datos-pieza__icono::before, .ah-datos-pieza__item:hover .ah-datos-pieza__icono svg { animation: none; }
+	.ah-datos-pieza__icono::before { transition: none; }
+}
+
 .woocommerce .related.products, .woocommerce .up-sells { margin-top: 3.5rem; }
 .woocommerce .related.products > h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .woocommerce #reviews #comments ol.commentlist li .comment-text { border-radius: var(--radio); border-color: var(--borde); background: var(--blanco); }
@@ -375,7 +412,7 @@
 	.woocommerce ul.products li.product .ah-producto__categoria { font-size: .6rem; letter-spacing: .08em; }
 	.woocommerce ul.products li.product .price { font-size: 1.1rem; }
 	.woocommerce ul.products li.product .button { margin: .8rem .8rem 0; align-self: stretch; font-size: .85rem; padding-inline: .6rem; }
-	.ah-fav { width: 36px; height: 36px; top: 8px; right: 8px; }
+	.ah-fav:not(.ah-fav--texto) { width: 36px; height: 36px; top: 8px; right: 8px; }
 	.woocommerce span.onsale, .ah-insignia { top: 8px; left: 8px; font-size: .66rem; }
 	.woocommerce ul.products li.product.sale .ah-insignia--agotado { top: 36px; }
 }

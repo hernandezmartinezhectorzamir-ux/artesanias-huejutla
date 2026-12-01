@@ -648,3 +648,45 @@ body.ah-sin-scroll { overflow: hidden; }
 	.ah-accion { padding: .4rem; }
 	.ah-accion--carrito { padding-inline: .6rem; }
 }
+
+/* ---------- Sesión en el encabezado: campana + perfil en una cápsula ---------- */
+.ah-sesion {
+	display: inline-flex; align-items: center; gap: .1rem; padding: 3px; margin-left: .2rem;
+	border-radius: 999px; background: var(--blanco); border: 1px solid var(--borde);
+	box-shadow: 0 1px 2px rgba(63, 43, 33, .05), 0 8px 18px -14px rgba(63, 43, 33, .5);
+	transition: box-shadow .25s ease, border-color .25s ease;
+}
+.ah-sesion:hover { border-color: var(--beige); box-shadow: 0 1px 2px rgba(63, 43, 33, .05), 0 12px 24px -14px rgba(63, 43, 33, .55); }
+.ah-sesion .ah-accion { padding: 0; width: 38px; height: 38px; justify-content: center; border-radius: 50%; transition: background-color .2s ease; }
+.ah-sesion .ah-perfil > summary { width: auto; padding: 0; gap: .45rem; }
+.ah-sesion .ah-accion:hover, .ah-sesion details[open] > summary { background: var(--crema); }
+.ah-sesion .ah-campana > summary > svg { transform-origin: 50% 8%; }
+/* Contador: globo pequeño sobre la campana. */
+.ah-sesion .ah-contador--alerta { top: 2px; left: auto; right: 1px; min-width: 18px; height: 18px; padding: 0 4px; font-size: .66rem; border-width: 2px; border-color: var(--blanco); }
+/* Con avisos nuevos la campana se balancea al cargar y el globo late. */
+.ah-campana--nueva > summary > svg { animation: ah-campana-balanceo 1.1s ease .6s 2; }
+.ah-campana--nueva .ah-contador--alerta { animation: ah-globo-late 2.4s ease-in-out 1.8s infinite; }
+/* Avatar con anillo de color y punto de sesión activa. */
+.ah-perfil__avatar {
+	position: relative; width: 34px; height: 34px; font-size: .74rem; letter-spacing: .04em;
+	background: linear-gradient(135deg, var(--terracota) 0%, #c8743f 100%);
+	box-shadow: 0 0 0 2px var(--blanco), 0 0 0 3.5px var(--terracota-claro);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+.ah-perfil > summary:hover .ah-perfil__avatar, .ah-perfil[open] .ah-perfil__avatar { transform: scale(1.06); box-shadow: 0 0 0 2px var(--blanco), 0 0 0 3.5px var(--terracota); }
+.ah-perfil__estado { position: absolute; right: -2px; bottom: -2px; width: 11px; height: 11px; border-radius: 50%; background: #3f9b5a; border: 2px solid var(--blanco); }
+.ah-perfil__avatar--grande { width: 46px; height: 46px; font-size: .95rem; }
+.ah-perfil__avatar--grande .ah-perfil__estado { width: 13px; height: 13px; }
+/* Paneles que aparecen con un pequeño desliz. */
+.ah-sesion details[open] > .ah-desplegable__panel { animation: ah-panel-aparece .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ah-campana-balanceo { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-13deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+@keyframes ah-globo-late { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.18); } 90% { transform: scale(.96); } }
+@keyframes ah-panel-aparece { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 400px) {
+	.ah-sesion { margin-left: 0; }
+	.ah-sesion .ah-accion { width: 36px; height: 36px; }
+	.ah-perfil__avatar { width: 30px; height: 30px; font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ah-campana--nueva > summary > svg, .ah-campana--nueva .ah-contador--alerta, .ah-sesion details[open] > .ah-desplegable__panel { animation: none; }
+}
