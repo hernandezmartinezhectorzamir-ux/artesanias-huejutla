@@ -3,7 +3,7 @@
  * Plugin Name:       Artesanías Huejutla – Gestión TI
  * Plugin URI:        https://github.com/
  * Description:       Mesa de ayuda con flujo ITIL, catálogo de servicios, mejora continua (PDCA), campaña SEM simulada, Google Analytics 4 (comercio electrónico), Search Console, monitoreo, favoritos y ajustes de contacto/redes para Artesanías Huejutla.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Equipo ISC – Instituto Tecnológico de Huejutla
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AH_GTI_VERSION', '1.0.0' );
+define( 'AH_GTI_VERSION', '1.1.0' );
 define( 'AH_GTI_DB_VERSION', '1.1' );
 define( 'AH_GTI_ARCHIVO', __FILE__ );
 define( 'AH_GTI_DIR', plugin_dir_path( __FILE__ ) );
