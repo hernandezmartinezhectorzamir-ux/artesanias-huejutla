@@ -385,4 +385,22 @@ final class AH_Calculos {
 		}
 		return $salida;
 	}
+
+	/**
+	 * ¿El enlace de videollamada es una agenda (reservar un horario) y no una sala?
+	 * Calendly, citas de Google Calendar, Microsoft Bookings y Zoom Scheduler son agendas;
+	 * Google Meet, Zoom, Teams y cualquier otro enlace se tratan como sala (entrar directo).
+	 *
+	 * @param string $url Enlace.
+	 * @return bool
+	 */
+	public static function videollamada_es_agenda( $url ) {
+		$url = strtolower( (string) $url );
+		foreach ( array( 'calendly.com', 'calendar.app.google', 'calendar.google.com/calendar/appointments', 'outlook.office.com/book', 'bookings.', 'scheduler.zoom.us', 'cal.com' ) as $marca ) {
+			if ( false !== strpos( $url, $marca ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
 }

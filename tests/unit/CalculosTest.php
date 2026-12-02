@@ -137,4 +137,12 @@ final class CalculosTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/^[a-hjkmnp-zA-HJ-NP-Z2-9]+$/', $clave );
 		$this->assertSame( 8, strlen( AH_Calculos::contrasena_legible( 3 ) ) );
 	}
+
+	public function test_videollamada_agenda_o_sala() {
+		$this->assertFalse( AH_Calculos::videollamada_es_agenda( 'https://meet.google.com/ano-mhfk-sjo' ) );
+		$this->assertFalse( AH_Calculos::videollamada_es_agenda( 'https://us05web.zoom.us/j/123' ) );
+		$this->assertTrue( AH_Calculos::videollamada_es_agenda( 'https://calendly.com/artesanias/30min' ) );
+		$this->assertTrue( AH_Calculos::videollamada_es_agenda( 'https://calendar.app.google/AbCd123' ) );
+		$this->assertFalse( AH_Calculos::videollamada_es_agenda( '' ) );
+	}
 }

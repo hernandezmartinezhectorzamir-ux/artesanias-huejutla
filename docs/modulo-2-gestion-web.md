@@ -130,7 +130,7 @@ La verificación **no se simuló**. **Estado (30/11/2026): verificado** con el m
 | Perfiles (Facebook, Instagram, TikTok) | URLs configurables en *Gestión TI → Ajustes*; los íconos del pie aparecen solo si hay URL |
 | WhatsApp Business | Número configurable, con botón flotante, en la mesa de ayuda y en contacto (`wa.me` con mensaje predeterminado) |
 | Compartir | Facebook, X, WhatsApp, Pinterest y copiar enlace, en productos y entradas (no requieren cuentas) |
-| Conferencias web | URL de sala o agenda (Google Meet, Zoom, Teams o Calendly) configurable, con botón "Agendar videollamada" en contacto y en la mesa de ayuda |
+| Conferencias web | URL de sala o agenda configurable, en Contacto y en la mesa de ayuda. El botón dice "Entrar a la videollamada" con una sala (Google Meet, Zoom, Teams) y "Agendar videollamada" con una agenda (Calendly, citas de Google Calendar). Configurado: sala de Google Meet (02/12/2026) |
 
 **Estado: terminado.** Los botones para compartir están activos en productos y entradas, y los accesos a perfiles, WhatsApp y videollamada están integrados en el pie, en Contacto y en la mesa de ayuda; cada uno se muestra en cuanto se captura su enlace en *Gestión TI → Ajustes*. No se inventaron cuentas oficiales: el equipo decidió no crear perfiles para esta entrega.
 

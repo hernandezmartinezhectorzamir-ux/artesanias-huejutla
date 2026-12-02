@@ -651,7 +651,7 @@ final class AH_Mesa_Ayuda_Publica {
 			echo '<li><a class="ah-boton ah-boton--whatsapp" href="' . esc_url( $whatsapp ) . '" target="_blank" rel="noopener">' . esc_html__( 'Escríbenos por WhatsApp', 'ah-gestion-ti' ) . '</a></li>';
 		}
 		if ( $video ) {
-			echo '<li><a class="ah-boton ah-boton--secundario" href="' . esc_url( $video ) . '" target="_blank" rel="noopener">' . esc_html__( 'Agendar videollamada', 'ah-gestion-ti' ) . '</a><p class="ah-texto-suave ah-texto-pequeno">' . esc_html( ah_gti_opcion( 'videollamada_texto' ) ) . '</p></li>';
+			echo '<li><a class="ah-boton ah-boton--secundario" href="' . esc_url( $video ) . '" target="_blank" rel="noopener">' . esc_html( ah_gti_videollamada_etiqueta( $video ) ) . '</a><p class="ah-texto-suave ah-texto-pequeno">' . esc_html( ah_gti_opcion( 'videollamada_texto' ) ) . '</p></li>';
 		}
 		echo '</ul></section>';
 	}

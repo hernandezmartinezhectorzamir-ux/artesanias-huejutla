@@ -60,7 +60,7 @@ while ( have_posts() ) :
 							<a class="ah-boton ah-boton--whatsapp" href="<?php echo esc_url( $ah_whatsapp ); ?>" target="_blank" rel="noopener noreferrer"><?php echo ah_tema_icono( 'whatsapp', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php esc_html_e( 'WhatsApp Business', 'artesanias-huejutla' ); ?></a>
 						<?php endif; ?>
 						<?php if ( $ah_video ) : ?>
-							<a class="ah-boton ah-boton--secundario" href="<?php echo esc_url( $ah_video ); ?>" target="_blank" rel="noopener noreferrer"><?php echo ah_tema_icono( 'video', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php esc_html_e( 'Agendar videollamada', 'artesanias-huejutla' ); ?></a>
+							<a class="ah-boton ah-boton--secundario" href="<?php echo esc_url( $ah_video ); ?>" target="_blank" rel="noopener noreferrer"><?php echo ah_tema_icono( 'video', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo esc_html( function_exists( 'ah_gti_videollamada_etiqueta' ) ? ah_gti_videollamada_etiqueta( $ah_video ) : __( 'Entrar a la videollamada', 'artesanias-huejutla' ) ); ?></a>
 							<?php if ( ah_tema_opcion( 'videollamada_texto' ) ) : ?>
 								<p class="ah-texto-suave"><?php echo esc_html( ah_tema_opcion( 'videollamada_texto' ) ); ?></p>
 							<?php endif; ?>

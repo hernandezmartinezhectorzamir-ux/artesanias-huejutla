@@ -120,3 +120,14 @@ function ah_gti_version_archivo( $ruta ) {
 	$archivo = AH_GTI_DIR . ltrim( $ruta, '/' );
 	return AH_GTI_VERSION . ( file_exists( $archivo ) ? '.' . filemtime( $archivo ) : '' );
 }
+
+/**
+ * Texto del botón de videollamada según el enlace: "Agendar videollamada" si es una agenda,
+ * "Entrar a la videollamada" si es una sala (Meet, Zoom, Teams), que abre la llamada directo.
+ *
+ * @param string $url Enlace configurado.
+ * @return string
+ */
+function ah_gti_videollamada_etiqueta( $url ) {
+	return AH_Calculos::videollamada_es_agenda( $url ) ? __( 'Agendar videollamada', 'ah-gestion-ti' ) : __( 'Entrar a la videollamada', 'ah-gestion-ti' );
+}
