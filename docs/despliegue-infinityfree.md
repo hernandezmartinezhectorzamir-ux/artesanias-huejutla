@@ -116,6 +116,8 @@ En el repositorio: **Settings → Secrets and variables → Actions**.
 | Secret | `FTP_DIR` | `/htdocs/` |
 | Variable | `SITE_URL` | `https://tienda-huejutla.infinityfreeapp.com` |
 
+**Configurado el 02/12/2026.** El primer despliegue automático (versión 1.1.0) subió el tema y el plugin sin intervención. Si falla con `530 Login authentication failed`, la contraseña del secreto no coincide: cópiala de nuevo con el botón del panel de InfinityFree, sin espacios.
+
 Con eso, cada cambio que pasa CI sube solo el tema y el plugin que cambiaron. Sin SSH no hay respaldo automático ni modo mantenimiento: haz un respaldo manual en phpMyAdmin (*Exportar*) antes de cambios grandes.
 
 **Si se cambia la contraseña del hosting**, hay que actualizarla en dos lugares: `DB_PASSWORD` en `htdocs/wp-config.php` (con el *Online File Manager*) y el secreto `FTP_PASSWORD`.

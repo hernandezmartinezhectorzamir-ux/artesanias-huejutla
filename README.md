@@ -150,7 +150,7 @@ artesanias-huejutla-wp/
 - robots.txt virtual que excluye carrito, pago, cuenta, favoritos, búsquedas y administración (ver [módulo 1](docs/modulo-1-marketing-seo-sem.md)).
 - GA4: se captura el ID `G-…` en *Gestión TI → Ajustes* y se envían los eventos `view_item_list`, `view_item`, `add_to_cart`, `view_cart`, `begin_checkout` y `purchase` ([módulo 2](docs/modulo-2-gestion-web.md)).
 - Search Console: verificación por meta etiqueta (campo en Ajustes), por DNS o con Google Analytics, y envío del sitemap.
-- **Estado (30/11/2026):** GA4 conectado en el sitio publicado; Search Console verificado (método Google Analytics), sitemap enviado y prueba en vivo correcta (indexable, 3 videos válidos). Las métricas se reportan con datos reales a partir de 2 semanas.
+- **Estado (30/11/2026):** GA4 conectado en el sitio publicado; Search Console verificado (método Google Analytics), sitemap enviado y prueba en vivo correcta (indexable, 3 videos válidos). Primer corte de GA4 (30/11): 5 usuarios, 137 eventos, 2 min 22 s de interacción, 4 de 5 en celular, tráfico 100 % directo. Portada indexada el 01/12.
 
 ## 9. GitHub y CI/CD (resumen)
 
@@ -192,10 +192,10 @@ Estos puntos requieren cuentas o servicios reales y **no se simularon**:
 
 1. ~~Dominio y hosting públicos con HTTPS~~: **hecho** (InfinityFree, 30/11/2026).
 2. ~~Propiedad de GA4 y propiedad de Search Console~~: **hecho** (30/11/2026). Falta acumular datos para el reporte n.º 3.
-3. (Opcional) Enlaces de las cuentas oficiales de Facebook, Instagram, TikTok, WhatsApp Business y videollamada: la integración está terminada y cada acceso aparece al capturar su enlace en *Gestión TI → Ajustes*.
+3. (Opcional) Enlaces de las cuentas oficiales de Facebook, Instagram, TikTok y WhatsApp Business (la sala de videollamada de Google Meet ya está configurada desde el 02/12/2026): la integración está terminada y cada acceso aparece al capturar su enlace en *Gestión TI → Ajustes*.
 4. (Opcional) Pasarela de pago con tarjeta: se retiró a propósito mientras el sitio se comparte para evaluación; activos SPEI y pago contra entrega.
 5. Servidor de correo transaccional (SMTP) para que lleguen las confirmaciones de cuenta, el boletín y las notificaciones de pedidos: crear una cuenta gratuita (por ejemplo Brevo), verificar el remitente, generar una clave SMTP y capturarla en las variables `AH_SMTP_*` del hosting.
-6. Secrets de GitHub para el despliegue (modo FTP) y la variable `SITE_URL` para el monitoreo.
+6. ~~Secrets de GitHub para el despliegue (modo FTP) y la variable `SITE_URL`~~: **hecho** (02/12/2026).
 7. Campaña real en Google Ads (fuera del alcance: la campaña está documentada como simulación).
 
 ## 14. Créditos

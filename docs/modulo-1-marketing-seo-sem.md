@@ -182,21 +182,22 @@ Estas cifras se calculan con `AH_Calculos::estimar_sem()`, cubierta por pruebas 
 
 La medición se activa al capturar el ID de una propiedad real (ver [módulo 2](modulo-2-gestion-web.md#3-google-analytics-4)).
 
-**Estado (30/11/2026):** propiedad GA4 *Tienda Artesanías Huejutla* creada (zona horaria de México, moneda MXN, flujo web `https://tienda-huejutla.infinityfreeapp.com`) y conectada en *Gestión TI → Ajustes*, sin medir a administradores. Los valores se llenan con al menos 2 semanas de datos reales; no se adelantan cifras.
+**Estado (30/11/2026):** propiedad GA4 *Tienda Artesanías Huejutla* creada (zona horaria de México, moneda MXN, flujo web `https://tienda-huejutla.infinityfreeapp.com`) y conectada en *Gestión TI → Ajustes*, sin medir a administradores. Primer corte real (informe panorámico de GA4, periodo 3–30/11/2026; todos los datos son del 30/11, día en que se compartió el sitio con compañeros y docentes). Las celdas "no consultado" no aparecen en ese informe y se llenan en el corte del 14/12.
 
-| Métrica (GA4) | Informe | Periodo 1 | Periodo 2 | Variación |
+| Métrica (GA4) | Informe | 30/11/2026 | 14/12/2026 | Variación |
 |---|---|---|---|---|
-| Usuarios | Adquisición → Descripción general | _pendiente_ | | |
-| Sesiones | Adquisición → Adquisición de tráfico | _pendiente_ | | |
-| Páginas vistas | Interacción → Páginas y pantallas | _pendiente_ | | |
-| Tiempo medio de interacción | Interacción → Descripción general | _pendiente_ | | |
-| Fuentes de tráfico | Adquisición de tráfico (canal predeterminado) | _pendiente_ | | |
-| Dispositivos | Tecnología → Descripción general | _pendiente_ | | |
-| Productos vistos (`view_item`) | Monetización → Compras de comercio electrónico | _pendiente_ | | |
-| Agregados al carrito (`add_to_cart`) | Ídem | _pendiente_ | | |
-| Pagos iniciados (`begin_checkout`) | Ídem | _pendiente_ | | |
-| Compras (`purchase`) e ingresos | Monetización → Descripción general | _pendiente_ | | |
-| Tasa de conversión del embudo | Exploración de embudo | _pendiente_ | | |
+| Usuarios activos (nuevos) | Adquisición → Descripción general | 5 (5) | | |
+| Sesiones | Adquisición → Adquisición de tráfico | no consultado | | |
+| Eventos | Interacción → Eventos | 137 (111 celular, 26 computadora) | | |
+| Páginas vistas | Interacción → Páginas y pantallas | no consultado | | |
+| Tiempo medio de interacción | Interacción → Descripción general | 2 min 22 s (celular 2:11, computadora 3:07) | | |
+| Fuentes de tráfico | Adquisición de tráfico (canal predeterminado) | 100 % directo (enlace compartido); 0 de pago | | |
+| Dispositivos | Tecnología → Descripción general | 4 celular, 1 computadora | | |
+| Productos vistos (`view_item`) | Monetización → Compras de comercio electrónico | no consultado | | |
+| Agregados al carrito (`add_to_cart`) | Ídem | no consultado | | |
+| Pagos iniciados (`begin_checkout`) | Ídem | no consultado | | |
+| Compras (`purchase`) e ingresos | Monetización → Descripción general | 4 usuarios en la audiencia *Purchasers* (compras de prueba, sin cobro) | | |
+| Tasa de conversión del embudo | Exploración de embudo | no consultado | | |
 
 ## 4. Métricas de Google Search Console (formato por llenar)
 
@@ -204,14 +205,14 @@ La medición se activa al capturar el ID de una propiedad real (ver [módulo 2](
 
 | Métrica | Informe | Periodo 1 | Periodo 2 | Variación |
 |---|---|---|---|---|
-| Clics | Rendimiento → Resultados de búsqueda | _pendiente_ | | |
-| Impresiones | Ídem | _pendiente_ | | |
-| CTR | Ídem | _pendiente_ | | |
-| Posición promedio | Ídem | _pendiente_ | | |
-| Páginas indexadas | Indexación → Páginas | _pendiente_ | | |
-| URLs del sitemap enviadas e indexadas | Sitemaps | _pendiente_ | | |
-| Consultas principales | Rendimiento → Consultas | _pendiente_ | | |
-| Core Web Vitals | Experiencia → Métricas web principales | _pendiente_ | | |
+| Clics | Rendimiento → Resultados de búsqueda | no consultado | | |
+| Impresiones | Ídem | no consultado | | |
+| CTR | Ídem | no consultado | | |
+| Posición promedio | Ídem | no consultado | | |
+| Páginas indexadas | Indexación → Páginas | no consultado | | |
+| URLs del sitemap enviadas e indexadas | Sitemaps | no consultado | | |
+| Consultas principales | Rendimiento → Consultas | no consultado | | |
+| Core Web Vitals | Experiencia → Métricas web principales | no consultado | | |
 
 ## 5. Recomendaciones de mejora
 

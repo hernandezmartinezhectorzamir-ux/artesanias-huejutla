@@ -79,7 +79,7 @@ Pasos:
 
 ### Modo FTP (InfinityFree)
 
-Sin SSH, el workflow sube por FTP **solo** el tema y el plugin (`SamKirkland/FTP-Deploy-Action`, que guarda en el servidor un registro para enviar únicamente lo que cambió). No hay respaldo automático ni modo mantenimiento, y la prueba de humo es informativa porque el hosting responde a programas con una verificación por JavaScript. Secretos: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` y la variable `SITE_URL` (ver [despliegue-infinityfree.md](despliegue-infinityfree.md#9-despliegue-automático-desde-github)). **Estado al 30/11/2026:** publicación inicial hecha por FTP manual; los secretos quedan por capturar en GitHub.
+Sin SSH, el workflow sube por FTP **solo** el tema y el plugin (`SamKirkland/FTP-Deploy-Action`, que guarda en el servidor un registro para enviar únicamente lo que cambió). No hay respaldo automático ni modo mantenimiento, y la prueba de humo es informativa porque el hosting responde a programas con una verificación por JavaScript. Secretos: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` y la variable `SITE_URL` (ver [despliegue-infinityfree.md](despliegue-infinityfree.md#9-despliegue-automático-desde-github)). **Estado:** publicación inicial hecha por FTP manual el 30/11/2026; secretos y `SITE_URL` capturados en GitHub el 02/12/2026. El primer intento falló con `530 Login authentication failed` (contraseña mal pegada en el secreto) y se corrigió volviendo a copiarla desde el panel de InfinityFree. **Primer despliegue automático correcto el 02/12/2026** (commit `36ec130`, versión 1.1.0): CI en verde → subida del tema y del plugin por FTP; se comprobó en el servidor que `style.css` quedó en 1.1.0 y que existe el registro de sincronización `.ftp-deploy-sync-state.json`. La prueba de humo informativa termina con código 12 porque el hosting responde a `curl` con su verificación por JavaScript; no bloquea el despliegue.
 
 ### Secretos y variables
 
@@ -215,3 +215,11 @@ Restauración probada sugerida: una vez al mes, restaurar el respaldo en el ento
 | Páginas que el navegador **descargaba** en lugar de mostrar (local, modo Experto de WP Super Cache) | Al borrar la caché, WP Super Cache elimina `wp-content/cache/.htaccess`, y Apache entrega los `.html.gz` como `application/x-gzip` | `AH_Rendimiento::asegurar_htaccess_cache()` vuelve a crear el archivo si falta (en `init` y en `wp_cache_cleared`). El hosting usa el modo Simple, que no depende de ese archivo |
 | Estilos viejos después de subir CSS | Las páginas en caché apuntan a la versión anterior del archivo | Pulsar *Borrar caché* después de cada despliegue |
 | Diseño desbordado en celulares de 360 px | Rejilla sin `minmax(0, 1fr)` en *Pedido recibido*; campo de búsqueda sin `min-width: 0`; regla de celular que encogía el botón de favoritos | Corregido y verificado en 13 páginas a 360 px: ninguna permite desplazamiento horizontal |
+
+## 10. Hallazgos de CI (01–02/12/2026)
+
+| Hallazgo | Causa | Corrección |
+|---|---|---|
+| La prueba de humo fallaba con `Error: 'ah' is not a registered wp command` | Rank Math 1.0.283 (publicado el 01/12) redirige a su pantalla de bienvenida en la primera carga en contexto de administración; WP-CLI 3 termina en silencio con código 0, así que el tema y el plugin nunca se activaban. Reproducido en local con las mismas versiones (WordPress 7.1.5, WooCommerce 11.3.1, WP-CLI 3.0.1) | Activación, siembra y enlaces permanentes con `--context=cli`; comprobación `wp plugin is-active` que falla con un mensaje claro |
+| El error no se veía sin abrir el registro | Las anotaciones públicas solo decían *exit code 1* | Si `wp ah sembrar` falla, sus últimas líneas se publican como anotaciones `::error::` |
+| Descargas de WordPress y plugins que fallaban de vez en cuando | Red entre GitHub y wordpress.org | Pasos separados y hasta 5 reintentos con espera creciente |
