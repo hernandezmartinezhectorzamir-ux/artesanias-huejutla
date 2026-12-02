@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AH_TEMA_VERSION', '1.0.0' );
+define( 'AH_TEMA_VERSION', '1.1.0' );
 define( 'AH_TEMA_DIR', get_template_directory() );
 define( 'AH_TEMA_URI', get_template_directory_uri() );
 

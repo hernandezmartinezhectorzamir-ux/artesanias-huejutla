@@ -140,21 +140,44 @@ jobs:
           for i in 1 2 3; do curl -fsSL -o wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && break; echo "::warning::Descarga de WP-CLI, intento $i de 3 fallido"; sleep 10; done
           chmod +x wp-cli.phar && sudo mv wp-cli.phar /usr/local/bin/wp
           wp --info
-      - name: Instalar WordPress, WooCommerce y Rank Math
+      # Las descargas desde wordpress.org fallan de vez en cuando desde los servidores de GitHub
+      # (falló así el 01/12/2026 con el código ya probado): hasta 5 intentos con espera creciente.
+      # Cada etapa va en su propio paso para que el registro muestre exactamente cuál falló.
+      - name: Descargar WordPress (es_MX)
         run: |
           mkdir sitio && cd sitio
-          # Las descargas desde wordpress.org fallan de vez en cuando: hasta 3 intentos.
-          reintentar() { for i in 1 2 3; do "$@" && return 0; echo "::warning::Intento $i de 3 fallido: $*"; sleep 15; done; return 1; }
-          reintentar wp core download --locale=es_MX --force
+          for i in 1 2 3 4 5; do wp core download --locale=es_MX --force && exit 0; echo "::warning::Descarga de WordPress, intento $i de 5 fallido"; sleep $((i * 20)); done
+          exit 1
+      - name: Instalar WordPress
+        working-directory: sitio
+        run: |
           wp config create --dbname=wp_ci --dbuser=root --dbpass=ci --dbhost=127.0.0.1
           wp core install --url=http://127.0.0.1:8080 --title="Artesanías Huejutla" --admin_user=ci --admin_password="$(openssl rand -hex 12)" --admin_email=ci@example.com --skip-email
-          reintentar wp plugin install woocommerce seo-by-rank-math --activate
+      - name: Instalar WooCommerce y Rank Math
+        working-directory: sitio
+        run: |
+          # --force: si un intento anterior dejó un plugin a medias, se reemplaza en lugar de fallar.
+          for i in 1 2 3 4 5; do wp plugin install woocommerce seo-by-rank-math --force --activate && exit 0; echo "::warning::Instalación de plugins, intento $i de 5 fallido"; sleep $((i * 20)); done
+          exit 1
+      - name: Activar tema y plugin propios y cargar el contenido
+        working-directory: sitio
+        run: |
           cp -r ../wp-content/themes/artesanias-huejutla wp-content/themes/
           cp -r ../wp-content/plugins/ah-gestion-ti wp-content/plugins/
-          wp theme activate artesanias-huejutla
-          wp plugin activate ah-gestion-ti
-          wp ah sembrar
-          wp rewrite structure '/%postname%/'
+          # --context=cli: desde Rank Math 1.0.283, la primera carga en contexto de administración
+          # redirige a su pantalla de bienvenida y WP-CLI 3 termina el comando en silencio (código 0),
+          # sin activar nada. Falló así el 01/12/2026; en contexto CLI no se ejecuta esa bienvenida.
+          wp theme activate artesanias-huejutla --context=cli
+          wp plugin activate ah-gestion-ti --context=cli
+          wp plugin is-active ah-gestion-ti || { echo "::error::El plugin ah-gestion-ti no quedó activo"; exit 1; }
+          # Si falla, las últimas líneas se publican como anotaciones (visibles sin abrir el registro).
+          if ! wp ah sembrar --context=cli > sembrar.log 2>&1; then
+            cat sembrar.log
+            tail -n 15 sembrar.log | sed 's/%/%25/g' | while IFS= read -r linea; do echo "::error title=wp ah sembrar::$linea"; done
+            exit 1
+          fi
+          cat sembrar.log
+          wp rewrite structure '/%postname%/' --context=cli
       - name: Servidor y verificación de URLs
         run: |
           cd sitio

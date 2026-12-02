@@ -44,6 +44,7 @@ Además hay 21 productos complementarios (AH-007 a AH-027, de $59 a $549; 15 de 
 | Clientes | WooCommerce → Clientes |
 | Envíos | WooCommerce → Ajustes → Envío → zona **México**: estándar $120 (3–7 días), express $220 (1–3 días), **gratis desde $299**, recoger en taller (sin costo) |
 | Pagos | WooCommerce → Ajustes → Pagos |
+| Cuentas de prueba (una por persona y dispositivo) | Gestión TI → Cuentas de prueba |
 
 ### 1.4 Métodos de pago
 
@@ -51,7 +52,7 @@ Además hay 21 productos complementarios (AH-007 a AH-027, de $59 a $549; 15 de 
 |---|---|---|
 | Transferencia bancaria (SPEI) | Activo | No procesa dinero. **Pendiente:** capturar los datos bancarios reales del negocio. |
 | Pago contra entrega | Activo | No procesa dinero. |
-| Tarjeta (Mercado Pago / Stripe / PayPal) | **Preparado, sin activar** | Instalar el plugin oficial y capturar las llaves **reales** del negocio. Primero en modo *sandbox* y después en producción. No se usaron credenciales ficticias. |
+| Tarjeta (Mercado Pago / Stripe / PayPal) | **No activado, por decisión del equipo** | El sitio se comparte con compañeros y docentes y no debe pedir datos de tarjeta; al finalizar la compra se indica que no se solicitan. Para activarlo en un negocio real: instalar el plugin oficial, capturar las llaves **reales** del negocio, probar en modo *sandbox* y después pasar a producción. No se usaron credenciales ficticias. |
 
 En entornos que no son de producción, el checkout muestra un aviso de que no se procesan cobros (`AH_Tienda::aviso_pago_demo`).
 
@@ -89,6 +90,8 @@ Los productos relacionados se guardan en el campo `_ah_productos_relacionados` d
 
 Sin un ID válido **no se inserta ningún código de Google** y el tablero indica "Pendiente".
 
+**Estado (30/11/2026): conectado** en el sitio publicado. Después de guardar el ID hay que pulsar *Borrar caché*, porque las páginas guardadas no llevan el código hasta regenerarse.
+
 ### 3.2 Eventos implementados (`class-ah-analitica.php`)
 
 | Evento | Cuándo se envía | Parámetros |
@@ -118,7 +121,7 @@ Usuarios, sesiones, páginas vistas, tiempo de interacción, fuentes de tráfico
 | 5. Rendimiento | Rendimiento → clics, impresiones, CTR y posición promedio por consulta y página |
 | 6. Vincular con GA4 | GA4 → Administrar → Vínculos de Search Console |
 
-La verificación **no se simuló**: requiere el dominio público.
+La verificación **no se simuló**. **Estado (30/11/2026): verificado** con el método Google Analytics (propiedad *Prefijo de URL*; la opción *Dominio* requiere DNS, que no se controla en un subdominio gratuito) y sitemap enviado. La solicitud de indexación de la página principal se repite al día siguiente porque la propiedad nueva alcanzó su límite diario.
 
 ## 5. Redes sociales y conferencias web — implementado (requisito 2.3)
 
@@ -127,7 +130,7 @@ La verificación **no se simuló**: requiere el dominio público.
 | Perfiles (Facebook, Instagram, TikTok) | URLs configurables en *Gestión TI → Ajustes*; los íconos del pie aparecen solo si hay URL |
 | WhatsApp Business | Número configurable, con botón flotante, en la mesa de ayuda y en contacto (`wa.me` con mensaje predeterminado) |
 | Compartir | Facebook, X, WhatsApp, Pinterest y copiar enlace, en productos y entradas (no requieren cuentas) |
-| Conferencias web | URL de sala o agenda (Google Meet, Zoom, Teams o Calendly) configurable, con botón "Agendar videollamada" en contacto y en la mesa de ayuda |
+| Conferencias web | URL de sala o agenda configurable, en Contacto y en la mesa de ayuda. El botón dice "Entrar a la videollamada" con una sala (Google Meet, Zoom, Teams) y "Agendar videollamada" con una agenda (Calendly, citas de Google Calendar). Configurado: sala de Google Meet (02/12/2026) |
 
 **Estado: terminado.** Los botones para compartir están activos en productos y entradas, y los accesos a perfiles, WhatsApp y videollamada están integrados en el pie, en Contacto y en la mesa de ayuda; cada uno se muestra en cuanto se captura su enlace en *Gestión TI → Ajustes*. No se inventaron cuentas oficiales: el equipo decidió no crear perfiles para esta entrega.
 
@@ -143,3 +146,17 @@ La verificación **no se simuló**: requiere el dominio público.
 | Administración | *Gestión TI → Boletín*: conteos por estado, estado de envío del correo de confirmación, *Reenviar confirmación*, *Eliminar* y *Exportar CSV* (solo confirmados por defecto, con protección contra inyección de fórmulas) |
 
 **Límites:** el módulo **no envía campañas masivas**. Para enviar un boletín, se exporta el CSV de confirmados y se importa en un servicio de correo (Brevo, Mailchimp, MailerLite), que gestiona la entrega, los rebotes y las estadísticas. Los correos de confirmación usan `wp_mail()`, así que el hosting necesita SMTP. En el entorno local (XAMPP sin SMTP) el panel muestra con honestidad "No se pudo enviar".
+
+## 7. Cuentas de prueba de un solo dispositivo (`class-ah-cuentas-prueba.php`)
+
+Para compartir la tienda con compañeros o evaluadores sin que una cuenta se use en varios equipos a la vez.
+
+| Paso | Implementación |
+|---|---|
+| Creación | *Gestión TI → Cuentas de prueba → Crear cuentas de prueba* (10 por defecto). Usuarios `prueba01`…, correo `pruebaNN@<dominio del sitio>`, rol *Cliente*, correo marcado como confirmado. La contraseña aleatoria (sin caracteres confusos) se muestra una sola vez. |
+| Ligado | El primer inicio de sesión guarda en el navegador una cookie `ah_dispositivo` (40 caracteres aleatorios, 400 días, `HttpOnly`, `SameSite=Lax`). En la base solo se guarda su HMAC y una descripción informativa (por ejemplo *Android · Chrome*) con la fecha. |
+| Bloqueo | En otro dispositivo, `wp_authenticate_user` rechaza el acceso con un mensaje claro. Funciona igual en Android, iPhone, tabletas y computadoras porque depende del navegador, no del sistema. |
+| Administración | La tabla muestra el dispositivo de cada cuenta, *Liberar dispositivo* (también cierra sus sesiones), *Liberar todas* y *Nueva contraseña*. |
+| Restricciones | No pueden recuperar la contraseña por correo ni cambiar correo o contraseña en *Mi cuenta*. |
+
+**Límite honesto:** el sitio reconoce el navegador, no el aparato. Borrar los datos del navegador, el modo incógnito o abrir otro navegador en el mismo equipo cuentan como un dispositivo nuevo; en ese caso el administrador libera la cuenta.

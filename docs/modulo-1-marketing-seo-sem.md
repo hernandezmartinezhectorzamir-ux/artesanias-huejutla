@@ -81,6 +81,19 @@ Además, las páginas privadas emiten `<meta name="robots" content="noindex, fol
 - **Videos del proceso artesanal (implementados):** tres clips de 10 s (*Tejido de palma a mano*, *Bordado de flores a mano* y *Artesanías listas para ti*) con nombres de archivo descriptivos, miniaturas WebP con texto alternativo y descripciones. Se muestran en la portada (sección *Así nace cada pieza*, con capítulos que avanzan solos), en *Historia de los artesanos* (`[ah_videos_proceso]`) y en *Nosotros*. Cada página publica un `VideoObject` por video, sin duplicados. Los videos se generaron con inteligencia artificial y así se indica en el sitio y en sus datos.
 - **Administración:** un video entra al proceso con el campo personalizado `_ah_video_proceso` (orden 1, 2, 3…) y su miniatura con `_ah_poster_id`. Los archivos viven en `wp-content/uploads`, que no se sube al repositorio. Para producción se recomienda subirlos también a YouTube y usar `[ah_video url="https://youtu.be/…"]`.
 
+### 1.6 Contenido para búsquedas concretas (01/12/2026)
+
+*Gestión TI → Contenido SEO → Aplicar contenido SEO* (o `wp ah sembrar`) aplica, sin duplicar:
+
+| Qué | Detalle |
+|---|---|
+| 3 artículos nuevos | *¿Dónde comprar canastas de palma de Huejutla?* (canastas de palma Huejutla), *Bordado tenango: cómo reconocer uno hecho a mano* (bordado tenango) y *Regalos artesanales mexicanos: ideas hechas a mano* (regalos artesanales mexicanos), con enlaces internos a productos y categorías |
+| Preguntas por categoría | 2–3 preguntas propias en cada una de las 6 categorías, con datos estructurados `FAQPage`, solo en la primera página del listado |
+| Títulos y descripciones | Categorías con títulos de ≤ 60 caracteres (se corrigió la concordancia: "Canastas artesanales hechos" → "Canastas artesanales de palma") y descripciones de 140–155. Productos: título ≤ 60 y descripción de 120–160; antes, 11 de 27 quedaban fuera de rango |
+| Preguntas frecuentes | Respuestas actualizadas: pagos (SPEI y contra entrega, sin tarjeta) y seguimiento en *Mis compras* |
+
+Google limita desde 2023 los resultados enriquecidos de preguntas frecuentes a sitios de gobierno y salud, así que es poco probable que aparezcan como desplegables en el buscador. Aun así, el texto de las preguntas ayuda a responder búsquedas concretas.
+
 ## 2. Campaña SEM (simulación)
 
 > **Simulación documentada.** No se creó ninguna cuenta ni se activó ninguna campaña en Google Ads, y no se generaron gastos. La misma información está disponible de forma interactiva en *Gestión TI → Campaña SEM*, donde los supuestos se pueden editar.
@@ -169,32 +182,37 @@ Estas cifras se calculan con `AH_Calculos::estimar_sem()`, cubierta por pruebas 
 
 La medición se activa al capturar el ID de una propiedad real (ver [módulo 2](modulo-2-gestion-web.md#3-google-analytics-4)).
 
-| Métrica (GA4) | Informe | Periodo 1 | Periodo 2 | Variación |
+**Estado (30/11/2026):** propiedad GA4 *Tienda Artesanías Huejutla* creada (zona horaria de México, moneda MXN, flujo web `https://tienda-huejutla.infinityfreeapp.com`) y conectada en *Gestión TI → Ajustes*, sin medir a administradores. Primer corte real (informe panorámico de GA4, periodo 3–30/11/2026; todos los datos son del 30/11, día en que se compartió el sitio con compañeros y docentes). Las celdas "no consultado" no aparecen en ese informe y se llenan en el corte del 14/12.
+
+| Métrica (GA4) | Informe | 30/11/2026 | 14/12/2026 | Variación |
 |---|---|---|---|---|
-| Usuarios | Adquisición → Descripción general | _pendiente_ | | |
-| Sesiones | Adquisición → Adquisición de tráfico | _pendiente_ | | |
-| Páginas vistas | Interacción → Páginas y pantallas | _pendiente_ | | |
-| Tiempo medio de interacción | Interacción → Descripción general | _pendiente_ | | |
-| Fuentes de tráfico | Adquisición de tráfico (canal predeterminado) | _pendiente_ | | |
-| Dispositivos | Tecnología → Descripción general | _pendiente_ | | |
-| Productos vistos (`view_item`) | Monetización → Compras de comercio electrónico | _pendiente_ | | |
-| Agregados al carrito (`add_to_cart`) | Ídem | _pendiente_ | | |
-| Pagos iniciados (`begin_checkout`) | Ídem | _pendiente_ | | |
-| Compras (`purchase`) e ingresos | Monetización → Descripción general | _pendiente_ | | |
-| Tasa de conversión del embudo | Exploración de embudo | _pendiente_ | | |
+| Usuarios activos (nuevos) | Adquisición → Descripción general | 5 (5) | | |
+| Sesiones | Adquisición → Adquisición de tráfico | no consultado | | |
+| Eventos | Interacción → Eventos | 137 (111 celular, 26 computadora) | | |
+| Páginas vistas | Interacción → Páginas y pantallas | no consultado | | |
+| Tiempo medio de interacción | Interacción → Descripción general | 2 min 22 s (celular 2:11, computadora 3:07) | | |
+| Fuentes de tráfico | Adquisición de tráfico (canal predeterminado) | 100 % directo (enlace compartido); 0 de pago | | |
+| Dispositivos | Tecnología → Descripción general | 4 celular, 1 computadora | | |
+| Productos vistos (`view_item`) | Monetización → Compras de comercio electrónico | no consultado | | |
+| Agregados al carrito (`add_to_cart`) | Ídem | no consultado | | |
+| Pagos iniciados (`begin_checkout`) | Ídem | no consultado | | |
+| Compras (`purchase`) e ingresos | Monetización → Descripción general | 4 usuarios en la audiencia *Purchasers* (compras de prueba, sin cobro) | | |
+| Tasa de conversión del embudo | Exploración de embudo | no consultado | | |
 
 ## 4. Métricas de Google Search Console (formato por llenar)
 
+**Estado (30/11/2026):** propiedad *Prefijo de URL* verificada con el método Google Analytics; `sitemap_index.xml` enviado; la prueba de URL publicada indica "La URL está disponible para Google", página indexable y **3 videos válidos** (datos estructurados `VideoObject`). Detalle en [despliegue-infinityfree.md](despliegue-infinityfree.md#8-search-console-resultados-del-30112026).
+
 | Métrica | Informe | Periodo 1 | Periodo 2 | Variación |
 |---|---|---|---|---|
-| Clics | Rendimiento → Resultados de búsqueda | _pendiente_ | | |
-| Impresiones | Ídem | _pendiente_ | | |
-| CTR | Ídem | _pendiente_ | | |
-| Posición promedio | Ídem | _pendiente_ | | |
-| Páginas indexadas | Indexación → Páginas | _pendiente_ | | |
-| URLs del sitemap enviadas e indexadas | Sitemaps | _pendiente_ | | |
-| Consultas principales | Rendimiento → Consultas | _pendiente_ | | |
-| Core Web Vitals | Experiencia → Métricas web principales | _pendiente_ | | |
+| Clics | Rendimiento → Resultados de búsqueda | no consultado | | |
+| Impresiones | Ídem | no consultado | | |
+| CTR | Ídem | no consultado | | |
+| Posición promedio | Ídem | no consultado | | |
+| Páginas indexadas | Indexación → Páginas | no consultado | | |
+| URLs del sitemap enviadas e indexadas | Sitemaps | no consultado | | |
+| Consultas principales | Rendimiento → Consultas | no consultado | | |
+| Core Web Vitals | Experiencia → Métricas web principales | no consultado | | |
 
 ## 5. Recomendaciones de mejora
 

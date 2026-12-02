@@ -133,6 +133,7 @@ Controles: nonces en todos los formularios, límite de intentos por IP en la con
 - El editor muestra, como referencia, **datos reales** del sistema de los últimos 30 días: tickets, fuera de SLA, cumplimiento de SLA, disponibilidad y tiempo de respuesta.
 - Plantilla para el reporte periódico: [plantillas/reporte-mejora-continua.md](plantillas/reporte-mejora-continua.md).
 - **Primer reporte con datos reales:** [mejora-continua/reporte-2026-11.md](mejora-continua/reporte-2026-11.md) (monitoreo, velocidad antes y después de la caché, errores de PHP y tickets; GA4 y Search Console marcados como *No disponible* hasta que se publique el sitio). También está capturado en WordPress como reporte PDCA en fase *Verificar*.
+- **Segundo reporte (18–30/11/2026):** [mejora-continua/reporte-2026-11-30.md](mejora-continua/reporte-2026-11-30.md): pruebas de carga, incidentes de la publicación y su causa raíz, Search Console verificado; Google Analytics conectado y pendiente de datos.
 
 | Fase | Qué se hace en Artesanías Huejutla |
 |---|---|

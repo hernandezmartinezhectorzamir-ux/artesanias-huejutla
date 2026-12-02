@@ -420,11 +420,9 @@ class AH_CLI {
 				$id    = $nuevo['term_id'];
 			}
 			update_term_meta( $id, 'thumbnail_id', $this->imagenes[ $imagen ] ?? 0 );
-			update_term_meta( $id, 'rank_math_title', $nombre . ' hechos a mano en Huejutla | Artesanías Huejutla' );
-			update_term_meta( $id, 'rank_math_description', $descripcion . ' Envíos a todo México.' );
-			update_term_meta( $id, 'rank_math_focus_keyword', mb_strtolower( $nombre ) );
 			$ids[ $slug ] = (int) $id;
 		}
+		AH_Contenido::seo_categorias();
 		WP_CLI::log( '✔ Categorías: ' . count( $ids ) );
 		return $ids;
 	}
@@ -490,8 +488,8 @@ class AH_CLI {
 			$producto->set_attributes( $atributos );
 			$nuevo_id = $producto->save();
 
-			update_post_meta( $nuevo_id, 'rank_math_title', $nombre . ' | Artesanía hecha a mano en Huejutla' );
-			update_post_meta( $nuevo_id, 'rank_math_description', mb_substr( $corta . ' Hecho en ' . $origen . '. Envíos a todo México.', 0, 160 ) );
+			update_post_meta( $nuevo_id, 'rank_math_title', AH_Contenido::titulo_producto( $nombre ) );
+			update_post_meta( $nuevo_id, 'rank_math_description', AH_Contenido::descripcion_producto( $corta, $origen ) );
 			update_post_meta( $nuevo_id, 'rank_math_focus_keyword', $clave . ',artesanías Huejutla' );
 			++$creados;
 		}
@@ -563,25 +561,7 @@ class AH_CLI {
 	 * @return string
 	 */
 	private function enlaces( $html ) {
-		return preg_replace_callback(
-			'/\{\{(producto|categoria|pagina):([a-z0-9-]+)\}\}|\{\{tienda\}\}/',
-			static function ( $m ) {
-				if ( '{{tienda}}' === $m[0] ) {
-					return wc_get_page_permalink( 'shop' );
-				}
-				if ( 'producto' === $m[1] ) {
-					$post = get_page_by_path( $m[2], OBJECT, 'product' );
-					return $post ? get_permalink( $post ) : home_url( '/' );
-				}
-				if ( 'categoria' === $m[1] ) {
-					$termino = get_term_by( 'slug', $m[2], 'product_cat' );
-					return $termino ? get_term_link( $termino ) : home_url( '/' );
-				}
-				$pagina = get_page_by_path( $m[2] );
-				return $pagina ? get_permalink( $pagina ) : home_url( '/' . $m[2] . '/' );
-			},
-			$html
-		);
+		return AH_Contenido::enlaces( $html );
 	}
 
 	/**
@@ -591,22 +571,7 @@ class AH_CLI {
 	 * @return string
 	 */
 	private function bloques( $html ) {
-		$lineas = preg_split( '/\n(?=<h2|<p|<ul|\[)/', trim( $html ) );
-		$salida = '';
-		foreach ( $lineas as $bloque ) {
-			$bloque = trim( $bloque );
-			if ( 0 === strpos( $bloque, '<h2' ) ) {
-				$salida .= "<!-- wp:heading -->\n" . str_replace( '<h2>', '<h2 class="wp-block-heading">', $bloque ) . "\n<!-- /wp:heading -->\n\n";
-			} elseif ( 0 === strpos( $bloque, '<ul' ) ) {
-				$items   = preg_replace( '/<li>(.*?)<\/li>/s', "<!-- wp:list-item -->\n<li>$1</li>\n<!-- /wp:list-item -->", $bloque );
-				$salida .= "<!-- wp:list -->\n" . str_replace( '<ul>', '<ul class="wp-block-list">', $items ) . "\n<!-- /wp:list -->\n\n";
-			} elseif ( 0 === strpos( $bloque, '[' ) ) {
-				$salida .= "<!-- wp:shortcode -->\n" . $bloque . "\n<!-- /wp:shortcode -->\n\n";
-			} else {
-				$salida .= "<!-- wp:paragraph -->\n" . $bloque . "\n<!-- /wp:paragraph -->\n\n";
-			}
-		}
-		return $salida;
+		return AH_Contenido::bloques( $html );
 	}
 
 	/**
@@ -618,21 +583,7 @@ class AH_CLI {
 	 * @return int
 	 */
 	private function guardar_entrada( $tipo, $slug, array $datos ) {
-		$existente = get_page_by_path( $slug, OBJECT, $tipo );
-		$datos     = array_merge(
-			array(
-				'post_type'   => $tipo,
-				'post_name'   => $slug,
-				'post_status' => 'publish',
-				'post_author' => (int) ( get_user_by( 'login', 'admin_ah' )->ID ?? 1 ),
-			),
-			$datos
-		);
-		if ( $existente ) {
-			$datos['ID'] = $existente->ID;
-			return (int) wp_update_post( $datos );
-		}
-		return (int) wp_insert_post( $datos );
+		return AH_Contenido::guardar_entrada( $tipo, $slug, $datos );
 	}
 
 	/**
@@ -715,36 +666,7 @@ class AH_CLI {
 	 * @param array $articulos Definición.
 	 */
 	private function blog( array $articulos ) {
-		$fecha = strtotime( '-40 days' );
-		foreach ( $articulos as $i => list( $titulo, $slug, $categoria, $imagen, $extracto, $contenido, $relacionados, $meta_titulo, $meta_desc, $clave ) ) {
-			$termino = term_exists( $categoria, 'category' );
-			if ( ! $termino ) {
-				$termino = wp_insert_term( $categoria, 'category' );
-			}
-			$id = $this->guardar_entrada(
-				'post',
-				$slug,
-				array(
-					'post_title'    => $titulo,
-					'post_excerpt'  => $extracto,
-					'post_content'  => $this->bloques( $this->enlaces( $contenido ) ),
-					'post_category' => array( (int) $termino['term_id'] ),
-					'post_date'     => gmdate( 'Y-m-d 10:00:00', $fecha + $i * 7 * DAY_IN_SECONDS ),
-				)
-			);
-			set_post_thumbnail( $id, $this->imagenes[ $imagen ] ?? 0 );
-			$ids_rel = array();
-			foreach ( $relacionados as $slug_producto ) {
-				$producto_rel = get_page_by_path( $slug_producto, OBJECT, 'product' );
-				if ( $producto_rel ) {
-					$ids_rel[] = $producto_rel->ID;
-				}
-			}
-			update_post_meta( $id, '_ah_productos_relacionados', $ids_rel );
-			update_post_meta( $id, 'rank_math_title', $meta_titulo . ' | Artesanías Huejutla' );
-			update_post_meta( $id, 'rank_math_description', $meta_desc );
-			update_post_meta( $id, 'rank_math_focus_keyword', $clave );
-		}
+		AH_Contenido::articulos( $articulos );
 		$sin = get_term_by( 'slug', 'sin-categoria', 'category' );
 		if ( $sin && 0 === (int) $sin->count ) {
 			update_option( 'default_category', (int) term_exists( 'Cultura huasteca', 'category' )['term_id'] );

@@ -141,12 +141,48 @@ add_filter(
 	'woocommerce_product_tabs',
 	static function ( $pestanas ) {
 		if ( isset( $pestanas['additional_information'] ) ) {
-			$pestanas['additional_information']['title'] = __( 'Materiales y medidas', 'artesanias-huejutla' );
+			// En celular se lee "Materiales" para que las tres pestañas quepan sin deslizar.
+			$pestanas['additional_information']['title'] = esc_html__( 'Materiales', 'artesanias-huejutla' ) . '<span class="ah-solo-escritorio"> ' . esc_html__( 'y medidas', 'artesanias-huejutla' ) . '</span>';
 		}
 		return $pestanas;
 	},
 	98
 );
+
+// El encabezado dentro de la pestaña repite su nombre, no el genérico "Información adicional".
+add_filter(
+	'woocommerce_product_additional_information_heading',
+	static function () {
+		return __( 'Materiales y medidas', 'artesanias-huejutla' );
+	}
+);
+
+/**
+ * Ícono para cada dato de la ficha según su nombre (materiales, lugar, medidas, peso).
+ *
+ * @param string $clave    Clave del atributo.
+ * @param string $etiqueta Etiqueta visible.
+ * @return string
+ */
+function ah_tema_icono_atributo( $clave, $etiqueta ) {
+	$texto = remove_accents( strtolower( $clave . ' ' . wp_strip_all_tags( $etiqueta ) ) );
+	$mapa  = array(
+		'material'  => 'hoja',
+		'lugar'     => 'ubicacion',
+		'origen'    => 'ubicacion',
+		'elabora'   => 'ubicacion',
+		'medida'    => 'regla',
+		'dimension' => 'regla',
+		'peso'      => 'paquete',
+		'weight'    => 'paquete',
+	);
+	foreach ( $mapa as $buscar => $icono ) {
+		if ( false !== strpos( $texto, $buscar ) ) {
+			return $icono;
+		}
+	}
+	return 'manos';
+}
 
 add_filter(
 	'woocommerce_output_related_products_args',

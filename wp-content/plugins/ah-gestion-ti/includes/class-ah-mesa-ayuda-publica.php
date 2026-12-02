@@ -115,7 +115,7 @@ final class AH_Mesa_Ayuda_Publica {
 	public static function estilos() {
 		wp_register_style( 'ah-gti-publico', AH_GTI_URL . 'assets/css/publico.css', array(), ah_gti_version_archivo( 'assets/css/publico.css' ) );
 		global $post;
-		if ( is_account_page() || ( $post && ( has_shortcode( $post->post_content, 'ah_mesa_ayuda' ) || has_shortcode( $post->post_content, 'ah_formulario_contacto' ) || has_shortcode( $post->post_content, 'ah_catalogo_servicios' ) ) ) || is_post_type_archive( AH_Servicios::TIPO ) ) {
+		if ( is_account_page() || ( $post && ( has_shortcode( $post->post_content, 'ah_mesa_ayuda' ) || has_shortcode( $post->post_content, 'ah_formulario_contacto' ) || has_shortcode( $post->post_content, 'ah_catalogo_servicios' ) || has_shortcode( $post->post_content, 'ah_faq' ) ) ) || is_post_type_archive( AH_Servicios::TIPO ) || ( function_exists( 'is_product_category' ) && is_product_category() ) ) {
 			wp_enqueue_style( 'ah-gti-publico' );
 		}
 	}
@@ -651,7 +651,7 @@ final class AH_Mesa_Ayuda_Publica {
 			echo '<li><a class="ah-boton ah-boton--whatsapp" href="' . esc_url( $whatsapp ) . '" target="_blank" rel="noopener">' . esc_html__( 'Escríbenos por WhatsApp', 'ah-gestion-ti' ) . '</a></li>';
 		}
 		if ( $video ) {
-			echo '<li><a class="ah-boton ah-boton--secundario" href="' . esc_url( $video ) . '" target="_blank" rel="noopener">' . esc_html__( 'Agendar videollamada', 'ah-gestion-ti' ) . '</a><p class="ah-texto-suave ah-texto-pequeno">' . esc_html( ah_gti_opcion( 'videollamada_texto' ) ) . '</p></li>';
+			echo '<li><a class="ah-boton ah-boton--secundario" href="' . esc_url( $video ) . '" target="_blank" rel="noopener">' . esc_html( ah_gti_videollamada_etiqueta( $video ) ) . '</a><p class="ah-texto-suave ah-texto-pequeno">' . esc_html( ah_gti_opcion( 'videollamada_texto' ) ) . '</p></li>';
 		}
 		echo '</ul></section>';
 	}

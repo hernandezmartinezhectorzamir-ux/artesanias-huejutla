@@ -12,9 +12,10 @@ $ah_nombre  = $ah_usuario->first_name ? $ah_usuario->first_name : $ah_usuario->d
 if ( is_email( $ah_nombre ) ) {
 	$ah_nombre = strstr( $ah_nombre, '@', true );
 }
-$ah_partes    = preg_split( '/[\s._-]+/', trim( $ah_usuario->first_name . ' ' . $ah_usuario->last_name ) ? trim( $ah_usuario->first_name . ' ' . $ah_usuario->last_name ) : $ah_nombre );
-$ah_iniciales = mb_strtoupper( mb_substr( $ah_partes[0] ?? '', 0, 1 ) . mb_substr( $ah_partes[1] ?? '', 0, 1 ) );
-$ah_iniciales = $ah_iniciales ? $ah_iniciales : mb_strtoupper( mb_substr( $ah_nombre, 0, 2 ) );
+// Iniciales solo con letras: "Prueba 02" → "PR", no "P0".
+$ah_partes    = array_values( array_filter( (array) preg_split( '/[^\p{L}]+/u', trim( $ah_usuario->first_name . ' ' . $ah_usuario->last_name ) ? $ah_usuario->first_name . ' ' . $ah_usuario->last_name : $ah_nombre ) ) );
+$ah_iniciales = count( $ah_partes ) > 1 ? mb_substr( $ah_partes[0], 0, 1 ) . mb_substr( $ah_partes[1], 0, 1 ) : mb_substr( $ah_partes[0] ?? '', 0, 2 );
+$ah_iniciales = mb_strtoupper( $ah_iniciales ? $ah_iniciales : '?' );
 $ah_compras   = class_exists( 'AH_Mis_Compras' ) ? wc_get_account_endpoint_url( AH_Mis_Compras::ENDPOINT ) : wc_get_page_permalink( 'myaccount' );
 $ah_avisos    = class_exists( 'AH_Mis_Compras' ) ? array_reverse( AH_Mis_Compras::notificaciones( $ah_usuario->ID ) ) : array();
 $ah_sin_leer  = class_exists( 'AH_Mis_Compras' ) ? AH_Mis_Compras::sin_leer( $ah_usuario->ID ) : 0;
@@ -25,8 +26,9 @@ $ah_favoritos = (int) get_option( 'ah_gti_pagina_favoritos' );
 	<span class="ah-accion__etiqueta"><?php esc_html_e( 'Mis compras', 'artesanias-huejutla' ); ?></span>
 </a>
 
+<div class="ah-sesion">
 <?php if ( class_exists( 'AH_Mis_Compras' ) ) : ?>
-	<details class="ah-desplegable ah-campana">
+	<details class="ah-desplegable ah-campana<?php echo $ah_sin_leer ? ' ah-campana--nueva' : ''; ?>">
 		<summary class="ah-accion" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: notificaciones sin leer. */ _n( 'Notificaciones: %d sin leer', 'Notificaciones: %d sin leer', $ah_sin_leer, 'artesanias-huejutla' ), $ah_sin_leer ) ); ?>">
 			<?php echo ah_tema_icono( 'campana' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php if ( $ah_sin_leer ) : ?>
@@ -65,7 +67,7 @@ $ah_favoritos = (int) get_option( 'ah_gti_pagina_favoritos' );
 
 <details class="ah-desplegable ah-perfil">
 	<summary class="ah-accion" aria-label="<?php esc_attr_e( 'Menú de mi cuenta', 'artesanias-huejutla' ); ?>">
-		<span class="ah-perfil__avatar" aria-hidden="true"><?php echo esc_html( $ah_iniciales ); ?></span>
+		<span class="ah-perfil__avatar" aria-hidden="true"><?php echo esc_html( $ah_iniciales ); ?><i class="ah-perfil__estado"></i></span>
 		<span class="ah-perfil__nombre"><?php echo esc_html( $ah_nombre ); ?></span>
 		<?php echo ah_tema_icono( 'abajo', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	</summary>
@@ -88,3 +90,4 @@ $ah_favoritos = (int) get_option( 'ah_gti_pagina_favoritos' );
 		<a class="ah-perfil__salir" href="<?php echo esc_url( wc_logout_url() ); ?>"><?php esc_html_e( 'Cerrar sesión', 'artesanias-huejutla' ); ?></a>
 	</div>
 </details>
+</div>

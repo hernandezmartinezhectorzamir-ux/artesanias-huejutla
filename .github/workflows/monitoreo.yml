@@ -24,15 +24,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verificar disponibilidad
         run: |
-          echo "| URL | HTTP | Tiempo total (s) | TTFB (s) |" >> $GITHUB_STEP_SUMMARY
-          echo "|---|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| URL | HTTP | Tiempo total (s) | TTFB (s) | Resultado |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|---|---|---|" >> $GITHUB_STEP_SUMMARY
           FALLAS=0
+          BLOQUEOS=0
           for ruta in /wp-json/ah/v1/salud / /tienda/ /mesa-de-ayuda/; do
-            R=$(curl -s -o /dev/null -w "%{http_code} %{time_total} %{time_starttransfer}" --max-time 30 "${{ vars.SITE_URL }}$ruta" || echo "000 30 30")
+            R=$(curl -s -o cuerpo.html -w "%{http_code} %{time_total} %{time_starttransfer}" --max-time 30 "${{ vars.SITE_URL }}$ruta" || echo "000 30 30")
             set -- $R
-            echo "| $ruta | $1 | $2 | $3 |" >> $GITHUB_STEP_SUMMARY
-            [ "$1" -ge 200 ] && [ "$1" -lt 400 ] || FALLAS=$((FALLAS+1))
+            # Hostings gratuitos (InfinityFree) responden a programas con una verificación por JavaScript
+            # y código 200: eso NO prueba que el sitio funcione, así que se reporta aparte y no cuenta como "arriba".
+            if grep -q "slowAES\|/aes.js" cuerpo.html 2>/dev/null; then
+              RESULTADO="No medible (verificación JS del hosting)"; BLOQUEOS=$((BLOQUEOS+1))
+            elif [ "$1" -ge 200 ] && [ "$1" -lt 400 ]; then
+              RESULTADO="OK"
+            else
+              RESULTADO="Falla"; FALLAS=$((FALLAS+1))
+            fi
+            echo "| $ruta | $1 | $2 | $3 | $RESULTADO |" >> $GITHUB_STEP_SUMMARY
           done
+          if [ "$BLOQUEOS" -gt 0 ]; then
+            echo "::warning::$BLOQUEOS rutas respondieron con la verificación por JavaScript del hosting: la disponibilidad no se pudo medir desde GitHub. Usa el reporte de Lighthouse (navegador real) o el monitoreo del panel."
+          fi
           if [ "$FALLAS" -gt 0 ]; then echo "::error::$FALLAS verificaciones fallaron"; exit 1; fi
 
   lighthouse:

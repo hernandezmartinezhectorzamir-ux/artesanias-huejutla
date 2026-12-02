@@ -95,3 +95,40 @@ add_action(
 );
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+/**
+ * Ícono del sitio (favicon) con el rombo del logotipo, mientras no se elija otro en
+ * Apariencia → Personalizar → Identidad del sitio. Google, los navegadores y la pantalla
+ * de inicio del celular lo usan; sin él, WordPress muestra su propio logotipo.
+ */
+function ah_tema_iconos_del_sitio() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$base = AH_TEMA_URI . '/assets/img/icono/';
+	$ver  = ah_tema_version_archivo( 'assets/img/icono/icono-192.png' );
+	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( $base . 'icono.svg?ver=' . $ver ) );
+	foreach ( array( 48, 96, 192 ) as $tam ) {
+		printf( '<link rel="icon" href="%1$s" sizes="%2$dx%2$d" type="image/png">' . "\n", esc_url( $base . 'icono-' . $tam . '.png?ver=' . $ver ), (int) $tam );
+	}
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $base . 'icono-180.png?ver=' . $ver ) );
+	echo '<meta name="msapplication-TileImage" content="' . esc_url( $base . 'icono-512.png?ver=' . $ver ) . '">' . "\n";
+}
+add_action( 'wp_head', 'ah_tema_iconos_del_sitio', 2 );
+add_action( 'login_head', 'ah_tema_iconos_del_sitio' );
+add_action( 'admin_head', 'ah_tema_iconos_del_sitio' );
+
+/*
+ * /favicon.ico: WordPress redirige ahí a su propio logotipo si no hay ícono del sitio.
+ * Los buscadores piden esa ruta, así que se envía el ícono de la tienda.
+ */
+add_action(
+	'do_faviconico',
+	static function () {
+		if ( has_site_icon() ) {
+			return;
+		}
+		wp_safe_redirect( AH_TEMA_URI . '/assets/img/icono/icono-48.png', 301 );
+		exit;
+	}
+);
