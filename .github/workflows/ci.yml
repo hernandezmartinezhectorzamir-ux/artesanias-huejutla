@@ -166,7 +166,13 @@ jobs:
           cp -r ../wp-content/plugins/ah-gestion-ti wp-content/plugins/
           wp theme activate artesanias-huejutla
           wp plugin activate ah-gestion-ti
-          wp ah sembrar
+          # Si falla, las últimas líneas se publican como anotaciones (visibles sin abrir el registro).
+          if ! wp ah sembrar > sembrar.log 2>&1; then
+            cat sembrar.log
+            tail -n 15 sembrar.log | sed 's/%/%25/g' | while IFS= read -r linea; do echo "::error title=wp ah sembrar::$linea"; done
+            exit 1
+          fi
+          cat sembrar.log
           wp rewrite structure '/%postname%/'
       - name: Servidor y verificación de URLs
         run: |
