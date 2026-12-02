@@ -164,16 +164,20 @@ jobs:
         run: |
           cp -r ../wp-content/themes/artesanias-huejutla wp-content/themes/
           cp -r ../wp-content/plugins/ah-gestion-ti wp-content/plugins/
-          wp theme activate artesanias-huejutla
-          wp plugin activate ah-gestion-ti
+          # --context=cli: desde Rank Math 1.0.283, la primera carga en contexto de administración
+          # redirige a su pantalla de bienvenida y WP-CLI 3 termina el comando en silencio (código 0),
+          # sin activar nada. Falló así el 01/12/2026; en contexto CLI no se ejecuta esa bienvenida.
+          wp theme activate artesanias-huejutla --context=cli
+          wp plugin activate ah-gestion-ti --context=cli
+          wp plugin is-active ah-gestion-ti || { echo "::error::El plugin ah-gestion-ti no quedó activo"; exit 1; }
           # Si falla, las últimas líneas se publican como anotaciones (visibles sin abrir el registro).
-          if ! wp ah sembrar > sembrar.log 2>&1; then
+          if ! wp ah sembrar --context=cli > sembrar.log 2>&1; then
             cat sembrar.log
             tail -n 15 sembrar.log | sed 's/%/%25/g' | while IFS= read -r linea; do echo "::error title=wp ah sembrar::$linea"; done
             exit 1
           fi
           cat sembrar.log
-          wp rewrite structure '/%postname%/'
+          wp rewrite structure '/%postname%/' --context=cli
       - name: Servidor y verificación de URLs
         run: |
           cd sitio
